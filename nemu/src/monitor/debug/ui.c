@@ -36,6 +36,51 @@ static int cmd_q(char *args) {
   return -1;
 }
 
+static int cmd_si(char *args) {
+  int n = 1;
+  if (args != NULL) {
+    n = atoi(args);
+    if (n <= 0) {
+      printf("Invalid number of steps: %s\n", args);
+      return 0;
+    }
+  }
+  cpu_exec(n);
+  return 0;
+}
+
+static int cmd_info(char *args) {
+  char *arg = strtok(NULL, " ");
+  if (arg == NULL) {
+    printf("Usage: info r/w\n");
+    return 0;
+  }
+  if (strcmp(arg, "r") == 0) {
+    isa_reg_display();
+  } else if (strcmp(arg, "w") == 0) {
+    // wp_display();
+  } else {
+    printf("Unknown info command '%s'\n", arg);
+  }
+  return 0;
+}
+
+static int cmd_x(char *args) {
+  char *arg1 = strtok(args, " ");
+  char *arg2 = strtok(NULL, " ");
+  if (arg1 == NULL || arg2 == NULL) {
+    printf("Usage: x N EXPR\n");
+    return 0;
+  }
+  int N = atoi(arg1);
+  uint32_t addr = atoi(arg2);
+  for (int i = 0; i < N; i++) {
+    uint32_t data = vaddr_read(addr + i * 4, 4);
+    printf("0x%08x: 0x%08x\n", addr + i * 4, data);
+  }
+  return 0;
+}
+
 static int cmd_help(char *args);
 
 static struct {
@@ -48,6 +93,12 @@ static struct {
   { "q", "Exit NEMU", cmd_q },
 
   /* TODO: Add more commands */
+  { "si", "Execute N instructions step by step and then pause. If N is not given, the default is 1", cmd_si},
+  { "info", "Print register state or watchpoint information", cmd_info},
+  // { "p", "Evaluate the value of the expression EXPR. The supported operations are described in the section on expression evaluation in debugging", cmd_p},
+  { "x", "Evaluate EXPR as an address and print N consecutive 4-byte values from that memory location in hexadecimal", cmd_x},
+  // { "w", "Pause program execution when the value of expression EXPR changes", cmd_w},
+  // { "d", "Delete the watchpoint with sequence number N", cmd_d},
 
 };
 

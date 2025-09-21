@@ -8,8 +8,23 @@ const char *regsl[] = {
 };
 
 void isa_reg_display() {
+  for (int i = 0; i < 32; i++) {
+    printf("%s\t0x%08x\t%010d\n", regsl[i], cpu.gpr[i]._32, cpu.gpr[i]._32);
+  }
+  printf("pc\t0x%08x\n", cpu.pc);
 }
 
 uint32_t isa_reg_str2val(const char *s, bool *success) {
+  for (int i = 0; i < 32; i++) {
+    if (strcmp(s, regsl[i]) == 0) {
+      *success = true;
+      return cpu.gpr[i]._32;
+    }
+  }
+  if (strcmp(s, "pc") == 0) {
+    *success = true;
+    return cpu.pc;
+  }
+  *success = false;
   return 0;
 }
