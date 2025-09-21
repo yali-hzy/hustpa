@@ -73,7 +73,7 @@ static int cmd_x(char *args) {
     return 0;
   }
   int N = atoi(arg1);
-  uint32_t addr = atoi(arg2);
+  uint32_t addr = strtol(arg2, NULL, 16);
   for (int i = 0; i < N; i++) {
     uint32_t data = vaddr_read(addr + i * 4, 4);
     printf("0x%08x: 0x%08x\n", addr + i * 4, data);
