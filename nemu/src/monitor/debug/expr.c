@@ -307,7 +307,7 @@ uint32_t eval(int p, int q, bool *success) {
     return eval(p + 1, q - 1, success);
   int op = get_main_op(p, q);
   if (is_uniary_op(tokens[op].type)) {
-    uint32_t val = eval(op + 1, q, &success);
+    uint32_t val = eval(op + 1, q, success);
     switch (tokens[op].type) {
       case TK_DEREF:
         return vaddr_read(val, 4); // may fail
