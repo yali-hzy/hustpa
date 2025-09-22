@@ -395,7 +395,7 @@ uint32_t expr(char *e, bool *success) {
 
   /* TODO: Insert codes to evaluate the expression. */
   for (int i = 0; i < nr_token; i ++) {
-    if ((i == 0 || is_op(tokens[i - 1].type))) {
+    if ((i == 0 || is_op(tokens[i - 1].type) || tokens[i - 1].type == '(')) {
       if (tokens[i].type == '*')
         tokens[i].type = TK_DEREF;
       else if (tokens[i].type == '&')
