@@ -407,5 +407,9 @@ uint32_t expr(char *e, bool *success) {
     }
   }
 
+  for (int i = 0; i < nr_token; i ++) {
+    Log("tokens[%d]: type %d, str %s", i, tokens[i].type, tokens[i].str);
+  }
+
   return eval(0, nr_token - 1, success);
 }
