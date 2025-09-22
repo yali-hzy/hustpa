@@ -72,15 +72,15 @@ bool check_wp() {
     bool success = false;
     uint32_t new_value = expr(wp->expr, &success);
     if (success != wp->last_value_valid || (success && wp->last_value != new_value)) {
-      printf("Watchpoint %d triggered: %s\n", wp->NO, wp->expr);
+      printf("Watchpoint %d: %s\n", wp->NO, wp->expr);
       if (wp->last_value_valid)
-        printf("Old value: 0x%08x\n", wp->last_value);
+        printf("Old value = 0x%08x %10d\n", wp->last_value, wp->last_value);
       else
-        printf("Old value: <invalid>\n");
+        printf("Old value = <invalid>\n");
       if (success)
-        printf("New value: 0x%08x\n", new_value);
+        printf("New value = 0x%08x %10d\n", new_value, new_value);
       else
-        printf("New value: <invalid>\n");
+        printf("New value = <invalid>\n");
       wp->last_value = new_value;
       wp->last_value_valid = success;
       wp_triggered = true;
