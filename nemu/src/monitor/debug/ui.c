@@ -111,6 +111,8 @@ static int cmd_w(char *args) {
     return 0;
   }
   WP* wp = new_wp(args);
+  if (wp == NULL)
+    printf("Failed to create watchpoint for expression: %s\n", args);
   return 0;
 }
 
