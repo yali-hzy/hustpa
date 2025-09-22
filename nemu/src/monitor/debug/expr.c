@@ -27,7 +27,7 @@ static struct rule {
 
   {"0[xX][0-9a-fA-F]+", TK_NUM_HEX},  // hexadecimal number
   {"[1-9][0-9]*|0", TK_NUM_DEC},      // decimal number
-  {"\\$[a-zA-Z0-9\\$]+", TK_REG},        // register
+  {"\\$[a-zA-Z0-9]+", TK_REG},        // register
   {"[a-zA-Z_][a-zA-Z0-9_]*", TK_VAR}, // variable
   {" +", TK_NOTYPE},                  // spaces
   {"==", TK_EQ},                      // equal
@@ -297,7 +297,7 @@ uint32_t eval(int p, int q, bool *success) {
       return (uint32_t)strtoul(tokens[p].str, NULL, 16);
     }
     if (tokens[p].type == TK_REG) {
-      uint32_t reg_val = isa_reg_str2val(tokens[p].str + 1, success);
+      uint32_t reg_val = isa_reg_str2val(tokens[p].str + (strcmp(tokens[p].str, "$0") != 0), success);
       return reg_val;
     }
     success = false;
