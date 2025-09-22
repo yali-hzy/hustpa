@@ -272,7 +272,7 @@ int get_main_op(int p, int q) {
       int precedence = get_op_precedence(tokens[i].type);
       if (precedence > main_op_precedence ||
           (precedence == main_op_precedence &&
-           get_op_associativity(tokens[i].type) == 2)) {
+           get_op_associativity(tokens[i].type) == 1)) {
         main_op = i;
         main_op_precedence = precedence;
       }
