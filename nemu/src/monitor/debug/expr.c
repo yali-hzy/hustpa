@@ -27,7 +27,7 @@ static struct rule {
 
   {"0[xX][0-9a-fA-F]+", TK_NUM_HEX},  // hexadecimal number
   {"[1-9][0-9]*|0", TK_NUM_DEC},      // decimal number
-  {"\\$[a-zA-Z0-9]+", TK_REG},        // register
+  {"\\$[a-zA-Z0-9\\$]+", TK_REG},        // register
   {"[a-zA-Z_][a-zA-Z0-9_]*", TK_VAR}, // variable
   {" +", TK_NOTYPE},                  // spaces
   {"==", TK_EQ},                      // equal
