@@ -122,7 +122,7 @@ static int cmd_d(char *args) {
     return 0;
   }
   int no = atoi(args);
-  if (no <= 0) {
+  if (no < 0) {
     printf("Invalid watchpoint number: %s\n", args);
     return 0;
   }
