@@ -29,7 +29,7 @@ WP* new_wp(char* args) {
   WP* wp = free_;
   free_ = free_->next;
 
-  wp->expr = args;
+  strcpy(wp->expr, args);
   bool success;
   wp->last_value = expr(args, &success);
   wp->last_value_valid = success;
