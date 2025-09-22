@@ -183,7 +183,7 @@ bool is_op(int type) {
          type == TK_AND || type == TK_OR ||
          type == TK_SHL || type == TK_SAR ||
          type == '<' || type == '>' ||
-         type == '&' || type == '|' ||
+         type == '&' || type == '|' || type == '^' ||
          type == TK_DEREF || type == TK_POSITIVE || type == TK_NEGATIVE ||
          type == '!' || type == '~';
 }
@@ -380,6 +380,8 @@ uint32_t eval(int p, int q, bool *success) {
         return val1 & val2;
       case '|':
         return val1 | val2;
+      case '^':
+        return val1 ^ val2;
       default:
         assert(0);
         break;
@@ -395,7 +397,7 @@ uint32_t expr(char *e, bool *success) {
 
   /* TODO: Insert codes to evaluate the expression. */
   for (int i = 0; i < nr_token; i ++) {
-    if ((i == 0 || is_op(tokens[i - 1].type) || tokens[i - 1].type == '(')) {
+    if (i == 0 || is_op(tokens[i - 1].type) || tokens[i - 1].type == '(') {
       if (tokens[i].type == '*')
         tokens[i].type = TK_DEREF;
       else if (tokens[i].type == '&')
