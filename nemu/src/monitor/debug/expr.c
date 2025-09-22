@@ -343,6 +343,7 @@ uint32_t eval(int p, int q, bool *success) {
         return val1 * val2;
       case '/':
         if (val2 == 0) {
+          printf("division by zero\n");
           *success = false;
           return 0;
         }
