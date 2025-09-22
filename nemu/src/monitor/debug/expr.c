@@ -279,7 +279,7 @@ int get_main_op(int p, int q) {
     }
   }
   assert(main_op != -1);
-  Log("main op of [%d, %d] is tokens[%d]: type %d, str %s", p, q, main_op, tokens[main_op].type, tokens[main_op].str);
+  // Log("main op of [%d, %d] is tokens[%d]: type %d, str %s", p, q, main_op, tokens[main_op].type, tokens[main_op].str);
   return main_op;
 }
 
@@ -410,9 +410,9 @@ uint32_t expr(char *e, bool *success) {
     }
   }
 
-  for (int i = 0; i < nr_token; i ++) {
-    Log("tokens[%d]: type %d, str %s", i, tokens[i].type, tokens[i].str);
-  }
+  // for (int i = 0; i < nr_token; i ++) {
+  //   Log("tokens[%d]: type %d, str %s", i, tokens[i].type, tokens[i].str);
+  // }
 
   return eval(0, nr_token - 1, success);
 }

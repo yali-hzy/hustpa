@@ -58,7 +58,7 @@ static int cmd_info(char *args) {
   if (strcmp(arg, "r") == 0) {
     isa_reg_display();
   } else if (strcmp(arg, "w") == 0) {
-    // wp_display();
+    display_wp();
   } else {
     printf("Unknown info command '%s'\n", arg);
   }
@@ -105,6 +105,29 @@ static int cmd_x(char *args) {
   return 0;
 }
 
+static int cmd_w(char *args) {
+  if (args == NULL) {
+    printf("Usage: w EXPR\n");
+    return 0;
+  }
+  WP* wp = new_wp(args);
+  return 0;
+}
+
+static int cmd_d(char *args) {
+  if (args == NULL) {
+    printf("Usage: d N\n");
+    return 0;
+  }
+  int no = atoi(args);
+  if (no <= 0) {
+    printf("Invalid watchpoint number: %s\n", args);
+    return 0;
+  }
+  free_wp(no);
+  return 0;
+}
+
 static int cmd_help(char *args);
 
 static struct {
@@ -121,8 +144,8 @@ static struct {
   { "info", "Print register state or watchpoint information", cmd_info},
   { "p", "Evaluate the value of the expression EXPR. The supported operations are described in the section on expression evaluation in debugging", cmd_p},
   { "x", "Evaluate EXPR as an address and print N consecutive 4-byte values from that memory location in hexadecimal", cmd_x},
-  // { "w", "Pause program execution when the value of expression EXPR changes", cmd_w},
-  // { "d", "Delete the watchpoint with sequence number N", cmd_d},
+  { "w", "Pause program execution when the value of expression EXPR changes", cmd_w},
+  { "d", "Delete the watchpoint with sequence number N", cmd_d},
 
 };
 
