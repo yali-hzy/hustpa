@@ -65,6 +65,21 @@ static int cmd_info(char *args) {
   return 0;
 }
 
+static int cmd_p(char *args) {
+  if (args == NULL) {
+    printf("Usage: p EXPR\n");
+    return 0;
+  }
+  bool success = false;
+  uint32_t result = expr(args, &success);
+  if (success) {
+    printf("%u\n", result);
+  } else {
+    printf("Invalid expression: %s\n", args);
+  }
+  return 0;
+}
+
 static int cmd_x(char *args) {
   char *arg1 = strtok(args, " ");
   char *arg2 = strtok(NULL, " ");
@@ -73,7 +88,16 @@ static int cmd_x(char *args) {
     return 0;
   }
   int N = atoi(arg1);
-  uint32_t addr = strtol(arg2, NULL, 16);
+  if (N <= 0) {
+    printf("Invalid number of words: %s\n", arg1);
+    return 0;
+  }
+  bool success = false;
+  uint32_t addr = expr(arg2, &success);
+  if (!success) {
+    printf("Invalid expression: %s\n", arg2);
+    return 0;
+  }
   for (int i = 0; i < N; i++) {
     uint32_t data = vaddr_read(addr + i * 4, 4);
     printf("0x%08x: 0x%08x\n", addr + i * 4, data);
@@ -95,7 +119,7 @@ static struct {
   /* TODO: Add more commands */
   { "si", "Execute N instructions step by step and then pause. If N is not given, the default is 1", cmd_si},
   { "info", "Print register state or watchpoint information", cmd_info},
-  // { "p", "Evaluate the value of the expression EXPR. The supported operations are described in the section on expression evaluation in debugging", cmd_p},
+  { "p", "Evaluate the value of the expression EXPR. The supported operations are described in the section on expression evaluation in debugging", cmd_p},
   { "x", "Evaluate EXPR as an address and print N consecutive 4-byte values from that memory location in hexadecimal", cmd_x},
   // { "w", "Pause program execution when the value of expression EXPR changes", cmd_w},
   // { "d", "Delete the watchpoint with sequence number N", cmd_d},
