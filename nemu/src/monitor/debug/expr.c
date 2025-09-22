@@ -279,7 +279,7 @@ int get_main_op(int p, int q) {
     }
   }
   assert(main_op != -1);
-  Log("main op at %d, type %d, str %s", main_op, tokens[main_op].type, tokens[main_op].str);
+  Log("main op of [%d, %d] is tokens[%d]: type %d, str %s", p, q, main_op, tokens[main_op].type, tokens[main_op].str);
   return main_op;
 }
 
