@@ -28,8 +28,7 @@ static OpcodeEntry computeM_table [8] = {
 };
 
 static make_EHelper(compute) {
-  printf("funct7 = %x, funct3 = %x\n", decinfo.isa.instr.funct7, decinfo.isa.instr.funct3);
-  if (decinfo.isa.instr.funct7 == 1 && decinfo.isa.instr.funct3 == 0xc)
+  if (decinfo.isa.instr.funct7 == 1 && decinfo.isa.instr.opcode6_2 == 0xc)
     idex(pc, &computeM_table[decinfo.isa.instr.funct3]);
   else
     idex(pc, &compute_table[decinfo.isa.instr.funct3]);
