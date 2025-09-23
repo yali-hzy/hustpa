@@ -24,6 +24,7 @@ static OpcodeEntry compute_table [8] = {
 };
 
 static OpcodeEntry computeM_table [8] = {
+  EX(mul), EX(mulh), EX(mulhsu), EX(mulhu), EX(div), EX(divu), EX(rem), EX(remu)
 };
 
 static make_EHelper(compute) {

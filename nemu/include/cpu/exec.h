@@ -22,6 +22,15 @@ typedef struct {
 #define EX(ex)             EXW(ex, 0)
 #define EMPTY              EX(inv)
 
+// concat(rtl_, rtlname) will fail, i don't know why, use rtl_ ## rtlname instead
+#define compute_template3(opname, rtlname) \
+  rtl_ ## rtlname(&s0, &id_src->val, &id_src2->val); \
+  rtl_sr(id_dest->reg, &s0, 4); \
+  if (id_src2->type == OP_TYPE_IMM) \
+    print_asm_template3(concat(opname, i)); \
+  else \
+    print_asm_template3(opname);
+
 static inline uint32_t instr_fetch(vaddr_t *pc, int len) {
   uint32_t instr = vaddr_read(*pc, len);
 #ifdef DEBUG

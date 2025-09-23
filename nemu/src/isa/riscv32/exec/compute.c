@@ -13,15 +13,6 @@ make_EHelper(auipc) {
   print_asm_template2(auipc);
 }
 
-// concat(rtl_, rtlname) will fail, i don't know why, use rtl_ ## rtlname instead
-#define compute_template3(opname, rtlname) \
-  rtl_ ## rtlname(&s0, &id_src->val, &id_src2->val); \
-  rtl_sr(id_dest->reg, &s0, 4); \
-  if (id_src2->type == OP_TYPE_IMM) \
-    print_asm_template3(concat(opname, i)); \
-  else \
-    print_asm_template3(opname);
-
 #define relop_template3(opname, relop) \
   rtl_setrelop(relop, &s0, &id_src->val, &id_src2->val); \
   rtl_sr(id_dest->reg, &s0, 4); \
@@ -79,5 +70,3 @@ make_EHelper(or) {
 make_EHelper(and) {
   compute_template3(and, and);
 }
-
-#undef compute_template3
