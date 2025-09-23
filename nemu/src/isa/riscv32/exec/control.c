@@ -23,15 +23,13 @@ make_EHelper(jalr) {
 make_EHelper(branch) {
   uint32_t relop;
   switch (decinfo.isa.instr.funct3) {
-    case 0x0: relop = RELOP_EQ; break;
-    case 0x1: relop = RELOP_NE; break;
-    case 0x4: relop = RELOP_LT; break;
-    case 0x5: relop = RELOP_GE; break;
-    case 0x6: relop = RELOP_LTU; break;
-    case 0x7: relop = RELOP_GEU; break;
+    case 0x0: relop = RELOP_EQ; print_asm_template3(beq); break;
+    case 0x1: relop = RELOP_NE; print_asm_template3(bne); break;
+    case 0x4: relop = RELOP_LT; print_asm_template3(blt); break;
+    case 0x5: relop = RELOP_GE; print_asm_template3(bge); break;
+    case 0x6: relop = RELOP_LTU; print_asm_template3(bltu); break;
+    case 0x7: relop = RELOP_GEU; print_asm_template3(bgeu); break;
     default: assert(0);
   }
   rtl_jrelop(relop, &id_src->val, &id_src2->val, *pc - 4 + id_dest->imm);
-
-  print_asm_template3(branch);
 }
