@@ -9,8 +9,7 @@ make_EHelper(mulh) {
 }
 
 make_EHelper(mulhsu) {
-    TODO();
-//   compute_template3(mulhsu, imul_hi);
+  compute_template3(mulhsu, mulhsu);
 }
 
 make_EHelper(mulhu) {
