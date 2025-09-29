@@ -18,6 +18,8 @@ make_EHelper(jalr) {
   rtl_j(target);
 
   print_asm_template2(jalr);
+
+  difftest_skip_dut(1, 2);
 }
 
 make_EHelper(branch) {
