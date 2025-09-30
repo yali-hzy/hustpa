@@ -57,7 +57,6 @@ void difftest_init(void) {
     }
 
     close(STDIN_FILENO);
-    printf("before execlp\n");
     execlp(ISA_QEMU_BIN, ISA_QEMU_BIN, ISA_QEMU_ARGS "-S", "-s", "-nographic", NULL);
     perror("exec");
     assert(0);
