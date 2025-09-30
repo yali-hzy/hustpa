@@ -193,8 +193,8 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap, char need_coun
     // parse specifier
     char buf[70];
     int len = 0;
-    unsigned long long num;
-    unsigned long long intmax;
+    unsigned int num;
+    unsigned int intmax;
     switch (*p)
     {
     case 'd':
