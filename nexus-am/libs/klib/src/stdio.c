@@ -71,14 +71,14 @@ void putc(char ch, char **out, int *cnt) {
         num = (sign short)va_arg(ap, sign int); \
         intmax = ((unsigned short)-1) >> 1; \
         break; \
-      case 3: \
+      /* case 3: \
         num = va_arg(ap, sign long); \
         intmax = ((unsigned long)-1) >> 1; \
         break; \
       case 4: \
         num = va_arg(ap, sign long long); \
         intmax = ((unsigned long long)-1) >> 1; \
-        break; \
+        break; */ \
       default: \
         num = va_arg(ap, sign int); \
         intmax = ((unsigned int)-1) >> 1; \
@@ -171,6 +171,7 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap, char need_coun
         p++;
         break;
       case 'l':
+        printf("Warning: Length modifier '%c' is not supported.\n", *p);
         integer_type = 1;
         length_modifier = 3;
         if (*(p + 1) == 'l') {
