@@ -24,7 +24,7 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
         for (int i = 0; i < ctl->w; i ++)
           for (int j = 0; j < ctl->h; j ++) {
             uintptr_t addr = FB_ADDR + 4 * ((ctl->x + i) * screen_width() + (ctl->y + j));
-            printf("x = %d, y = %d, w = %d, h = %d, i = %d, j = %d, addr = %lx, pixel = %x\n",
+            printf("x = %d, y = %d, w = %d, h = %d, i = %d, j = %d, addr = %x, pixel = %x\n",
                 ctl->x, ctl->y, ctl->w, ctl->h, i, j, addr, ctl->pixels[j * ctl->w + i]);
             outl(addr, ctl->pixels[j * ctl->w + i]);
           }
