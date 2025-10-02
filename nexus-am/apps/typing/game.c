@@ -3,6 +3,7 @@
 static int real_fps;
 
 void set_fps(int value) {
+  printf("Set fps to %d\n", value);
   real_fps = value;
 }
 
