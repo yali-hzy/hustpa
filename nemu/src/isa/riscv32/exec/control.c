@@ -4,8 +4,8 @@ make_EHelper(jal) {
   rtl_li(&ir, *pc);
   rtl_sr(id_dest->reg, &ir, 4);
 
-  vaddr_t target = *pc - 4 + id_src->imm;
-  rtl_j(target);
+  decinfo.jmp_pc = *pc - 4 + id_src->simm;
+  rtl_j(decinfo.jmp_pc);
 
   print_asm_template2(jal);
 }
@@ -14,8 +14,8 @@ make_EHelper(jalr) {
   rtl_li(&ir, *pc);
   rtl_sr(id_dest->reg, &ir, 4);
 
-  vaddr_t target = (id_src->val + id_src2->imm) & ~1;
-  rtl_j(target);
+  decinfo.jmp_pc = (id_src->val + id_src2->simm) & ~1;
+  rtl_j(decinfo.jmp_pc);
 
   print_asm_template2(jalr);
 
@@ -33,5 +33,6 @@ make_EHelper(branch) {
     case 0x7: relop = RELOP_GEU; print_asm_template3(bgeu); break;
     default: assert(0);
   }
-  rtl_jrelop(relop, &id_src->val, &id_src2->val, *pc - 4 + id_dest->imm);
+  decinfo.jmp_pc = *pc - 4 + id_dest->simm;
+  rtl_jrelop(relop, &id_src->val, &id_src2->val, decinfo.jmp_pc);
 }
