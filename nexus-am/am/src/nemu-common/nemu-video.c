@@ -20,7 +20,13 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
   switch (reg) {
     case _DEVREG_VIDEO_FBCTL: {
       _DEV_VIDEO_FBCTL_t *ctl = (_DEV_VIDEO_FBCTL_t *)buf;
-
+      if (ctl->pixels) {
+        for (int i = 0; i < ctl->w; i ++)
+          for (int j = 0; j < ctl->h; j ++) {
+            uintptr_t addr = FB_ADDR + 4 * ((ctl->x + i) * screen_width() + (ctl->y + j));
+            outl(addr, ctl->pixels[j * ctl->w + i]);
+          }
+      }
       if (ctl->sync) {
         outl(SYNC_ADDR, 0);
       }
