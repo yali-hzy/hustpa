@@ -15,13 +15,12 @@ int main (){
   init_screen();
   int num_draw = 0, frames = 0;
   unsigned long next_frame = 0, next_refresh = 0;
-  unsigned long start_time = uptime();
   while(1) {
     unsigned long time;
     bool redraw = false;
 
     while (1) {
-      time = uptime() - start_time;
+      time = uptime();
       if (time >= next_frame) break;
     }
     frames ++;
