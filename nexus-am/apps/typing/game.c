@@ -3,7 +3,6 @@
 static int real_fps;
 
 void set_fps(int value) {
-  printf("Set fps to %d\n", value);
   real_fps = value;
 }
 
@@ -45,7 +44,6 @@ int main (){
     if(redraw) {
       num_draw ++;
       set_fps(num_draw * 1000 / time);
-      printf("FPS: %d\n", get_fps());
       redraw_screen();
     }
   }
