@@ -23,6 +23,9 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
       if (ctl->pixels) {
         uint32_t *pixels = ctl->pixels;
         int W = screen_width();
+        int H = screen_height();
+        assert(ctl->x >= 0 && ctl->w > 0 && ctl->x + ctl->w <= W);
+        assert(ctl->y >= 0 && ctl->h > 0 && ctl->y + ctl->h <= H);
         for (int i = 0; i < ctl->h; i ++) {
           uintptr_t addr = FB_ADDR + 4 * ((ctl->y + i) * W + ctl->x);
           memcpy((void *)addr, &pixels[i * ctl->w], ctl->w * 4);
