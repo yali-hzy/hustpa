@@ -21,11 +21,12 @@ size_t __am_video_write(uintptr_t reg, void *buf, size_t size) {
     case _DEVREG_VIDEO_FBCTL: {
       _DEV_VIDEO_FBCTL_t *ctl = (_DEV_VIDEO_FBCTL_t *)buf;
       if (ctl->pixels) {
-        for (int i = 0; i < ctl->h; i ++)
-          for (int j = 0; j < ctl->w; j ++) {
-            uintptr_t addr = FB_ADDR + 4 * ((ctl->y + i) * screen_width() + (ctl->x + j));
-            outl(addr, ctl->pixels[i * ctl->w + j]);
-          }
+        uint32_t *pixels = ctl->pixels;
+        int W = screen_width();
+        for (int i = 0; i < ctl->h; i ++) {
+          uintptr_t addr = FB_ADDR + 4 * ((ctl->y + i) * W + ctl->x);
+          memcpy((void *)addr, &pixels[i * ctl->w], ctl->w * 4);
+        }
       }
       if (ctl->sync) {
         outl(SYNC_ADDR, 0);
