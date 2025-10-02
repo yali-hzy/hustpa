@@ -43,11 +43,12 @@ int main (){
 
     if(redraw) {
       num_draw ++;
-      printf("draw = %d, time = %u, last = %u, delta = %u\n", num_draw, (uint32_t)time, (uint32_t)last_time, (uint32_t)(time - last_time));
+      printf("1 draw = %d, time = %u, last = %u, delta = %u\n", num_draw, (uint32_t)time, (uint32_t)last_time, (uint32_t)(time - last_time));
       set_fps(num_draw * 1000 / (time - last_time));
       printf("FPS: %d\n", get_fps());
       redraw_screen();
       last_time = time;
+      printf("2 draw = %d, time = %u, last = %u, delta = %u\n", num_draw, (uint32_t)time, (uint32_t)last_time, (uint32_t)(time - last_time));
     }
   }
 }
