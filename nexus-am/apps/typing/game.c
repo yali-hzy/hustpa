@@ -17,7 +17,7 @@ int main (){
   int num_draw = 0, frames = 0;
   unsigned long next_frame = 0, next_refresh = 0;
   while(1) {
-    unsigned long time;
+    unsigned long time, last_time = 0;
     bool redraw = false;
 
     while (1) {
@@ -44,9 +44,10 @@ int main (){
     if(redraw) {
       num_draw ++;
       printf("draw = %d, time = %u\n", num_draw, (uint32_t)time);
-      set_fps(num_draw * 1000 / time);
+      set_fps(num_draw * 1000 / (time - last_time));
       printf("FPS: %d\n", get_fps());
       redraw_screen();
+      last_time = time;
     }
   }
 }
