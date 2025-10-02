@@ -16,8 +16,9 @@ int main (){
   init_screen();
   int num_draw = 0, frames = 0;
   unsigned long next_frame = 0, next_refresh = 0;
+  unsigned long start_time = uptime();
   while(1) {
-    unsigned long time, last_time = 0;
+    unsigned long time;
     bool redraw = false;
 
     while (1) {
@@ -43,12 +44,9 @@ int main (){
 
     if(redraw) {
       num_draw ++;
-      printf("1 draw = %d, time = %u, last = %u, delta = %u\n", num_draw, (uint32_t)time, (uint32_t)last_time, (uint32_t)(time - last_time));
-      set_fps(num_draw * 1000 / (time - last_time));
+      set_fps(num_draw * 1000 / (time - start_time));
       printf("FPS: %d\n", get_fps());
       redraw_screen();
-      last_time = time;
-      printf("2 draw = %d, time = %u, last = %u, delta = %u\n", num_draw, (uint32_t)time, (uint32_t)last_time, (uint32_t)(time - last_time));
     }
   }
 }
