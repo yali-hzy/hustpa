@@ -22,7 +22,7 @@ int main (){
     bool redraw = false;
 
     while (1) {
-      time = uptime();
+      time = uptime() - start_time;
       if (time >= next_frame) break;
     }
     frames ++;
@@ -44,7 +44,7 @@ int main (){
 
     if(redraw) {
       num_draw ++;
-      set_fps(num_draw * 1000 / (time - start_time));
+      set_fps(num_draw * 1000 / time);
       printf("FPS: %d\n", get_fps());
       redraw_screen();
     }
