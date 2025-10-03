@@ -87,14 +87,13 @@ void putc(char ch, char **out, int *cnt) {
   }
 
 #define int_out(num, base, sign, upper, intmax, buf, len, plus_sign, space_sign, width, zero_pad, left_align, count, out) { \
-      len = 0; \
-      if (sign) \
-        handle_negative(num, intmax, plus_sign, space_sign, buf, len); \
-      char *num_buf = buf + len; \
-      int num_len = 0; \
-      uint2str(num, base, upper, num_buf, num_len); \
-      len += num_len; \
-      handle_width(buf, len, width, zero_pad, left_align, count, out); \
+    if (sign) \
+      handle_negative(num, intmax, plus_sign, space_sign, buf, len); \
+    char *num_buf = buf + len; \
+    int num_len = 0; \
+    uint2str(num, base, upper, num_buf, num_len); \
+    len += num_len; \
+    handle_width(buf, len, width, zero_pad, left_align, count, out); \
   }
 
 int printf_core(char *out, size_t n, const char *fmt, va_list ap, char need_count) {
@@ -107,6 +106,7 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap, char need_coun
     p++;
 
     // parse flags
+    char sharp = 0;
     char zero_pad = 0;
     char left_align = 0;
     char space_sign = 0;
@@ -115,7 +115,7 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap, char need_coun
       char flag_completed = 0;
       switch (*p) {
       case '#':
-        printf("Warning: '#' flag is not supported.\n");
+        sharp = 1;
         p++;
         break;
       case '0':
@@ -210,6 +210,9 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap, char need_coun
       if (!integer_type && length_modifier)
         printf("Warning: Wrong length modifier\n");
       get_int(num, intmax, length_modifier, unsigned);
+      if (sharp && num) {
+        buf[len++] = '0';
+      }
       int_out(num, 8, 0, 0, intmax, buf, len, plus_sign, space_sign, width, zero_pad, left_align, count, out);
       break;
     }
@@ -220,10 +223,16 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap, char need_coun
       int_out(num, 10, 0, 0, intmax, buf, len, plus_sign, space_sign, width, zero_pad, left_align, count, out);
       break;
     }
+    case 'p':
+      sharp = 1;
     case 'x': {
       if (!integer_type && length_modifier)
         printf("Warning: Wrong length modifier\n");
       get_int(num, intmax, length_modifier, unsigned);
+      if (sharp && num) {
+        buf[len++] = '0';
+        buf[len++] = 'x';
+      }
       int_out(num, 16, 0, 0, intmax, buf, len, plus_sign, space_sign, width, zero_pad, left_align, count, out);
       break;
     }
@@ -231,6 +240,10 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap, char need_coun
       if (!integer_type && length_modifier)
         printf("Warning: Wrong length modifier\n");
       get_int(num, intmax, length_modifier, unsigned);
+      if (sharp && num) {
+        buf[len++] = '0';
+        buf[len++] = 'X';
+      }
       int_out(num, 16, 0, 1, intmax, buf, len, plus_sign, space_sign, width, zero_pad, left_align, count, out);
       break;
     }
@@ -261,7 +274,6 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap, char need_coun
     case 'A':
     case 'C':
     case 'S':
-    case 'p':
     case 'n':
     case 'm': {
       printf("Warning: Format specifier '%%%c' is not supported.\n", *p);
