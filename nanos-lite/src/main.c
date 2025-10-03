@@ -35,6 +35,6 @@ int main() {
 #ifdef HAS_CTE
   _yield();
 #endif
-
+  printf("finish yield\n");
   panic("Should not reach here");
 }
