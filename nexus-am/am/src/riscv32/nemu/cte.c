@@ -6,13 +6,6 @@ static _Context* (*user_handler)(_Event, _Context*) = NULL;
 
 _Context* __am_irq_handle(_Context *c) {
   _Context *next = c;
-  printf("gprs:\n");
-  for (int i = 0; i < 32; i++) {
-    printf("gpr[%2d] = 0x%08x\n", i, c->gpr[i]);
-  }
-  printf("cause = 0x%08x\n", c->cause);
-  printf("status = 0x%08x\n", c->status);
-  printf("epc = 0x%08x\n", c->epc);
   if (user_handler) {
     _Event ev = {0};
     switch (c->cause) {
