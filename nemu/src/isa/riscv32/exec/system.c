@@ -2,7 +2,7 @@
 
 make_EHelper(env) {
   if (decinfo.isa.instr.csr == 0x000) { // ecall
-    raise_intr(8, pc - 4);
+    raise_intr(8, *pc - 4);
   } else if (decinfo.isa.instr.csr == 0x102) { // sret
     decinfo.jmp_pc = cpu.sepc;
     rtl_j(cpu.sepc);
