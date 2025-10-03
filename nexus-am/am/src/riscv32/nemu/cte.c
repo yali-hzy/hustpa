@@ -19,7 +19,6 @@ _Context* __am_irq_handle(_Context *c) {
       case 8:
         if (c->gpr[17] == (uintptr_t)-1) { // a7 == -1
           ev.event = _EVENT_YIELD;
-          printf("yield event\n");
         } else {
           ev.event = _EVENT_SYSCALL;
         }
