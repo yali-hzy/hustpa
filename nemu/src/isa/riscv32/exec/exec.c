@@ -34,11 +34,19 @@ static make_EHelper(compute) {
     idex(pc, &compute_table[decinfo.isa.instr.funct3]);
 }
 
+static OpcodeEntry sys_table [8] = {
+  EX(env), EX(csrrw), EX(csrrs), EX(csrrc), EMPTY, EX(csrrw), EX(csrrs), EX(csrrc)
+};
+
+static make_EHelper(sys) {
+  idex(pc, &sys_table[decinfo.isa.instr.funct3]);
+}
+
 static OpcodeEntry opcode_table [32] = {
   /* b00 */ IDEX(ld, load), EMPTY, EMPTY, EMPTY, IDEX(I, compute), IDEX(U, auipc), EMPTY, EMPTY,
   /* b01 */ IDEX(st, store), EMPTY, EMPTY, EMPTY, IDEX(R, compute), IDEX(U, lui), EMPTY, EMPTY,
   /* b10 */ EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
-  /* b11 */ IDEX(B, branch), IDEX(I, jalr), EX(nemu_trap), IDEX(UJ, jal), EMPTY, EMPTY, EMPTY, EMPTY,
+  /* b11 */ IDEX(B, branch), IDEX(I, jalr), EX(nemu_trap), IDEX(UJ, jal), IDEX(sys, sys), EMPTY, EMPTY, EMPTY,
 };
 
 void isa_exec(vaddr_t *pc) {

@@ -31,3 +31,8 @@ make_EHelper(remu);
 make_EHelper(jal);
 make_EHelper(jalr);
 make_EHelper(branch);
+
+make_EHelper(env);
+make_EHelper(csrrw);
+make_EHelper(csrrs);
+make_EHelper(csrrc);

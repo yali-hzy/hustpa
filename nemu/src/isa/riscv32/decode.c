@@ -22,6 +22,14 @@ static inline make_DopHelper(r) {
   print_Dop(op->str, OP_STR_SIZE, "%s", reg_name(op->reg, 4));
 }
 
+static inline make_DopHelper(csr) {
+  op->type = OP_TYPE_REG;
+  op->reg = val;
+  rtl_mv(&op->val, csr_rtl(op->reg));
+
+  print_Dop(op->str, OP_STR_SIZE, "%d(%s)", op->val, csr_name(op->reg));
+}
+
 make_DHelper(U) {
   decode_op_i(id_src, decinfo.isa.instr.imm31_12 << 12, true);
   decode_op_r(id_dest, decinfo.isa.instr.rd, false);
@@ -88,4 +96,29 @@ make_DHelper(UJ) {
   int32_t simm = (decinfo.isa.instr.simm20 << 20) | (decinfo.isa.instr.imm19_12 << 12) |
                  (decinfo.isa.instr.imm11_ << 11) | (decinfo.isa.instr.imm10_1 << 1);
   decode_op_i(id_src, simm, true);
+}
+
+make_DHelper(sys) {
+  switch (decinfo.isa.instr.funct3) {
+    case 0:
+      assert(decinfo.isa.instr.rs1 == 0 && decinfo.isa.instr.rd == 0);
+      break;
+    case 1:
+    case 2:
+    case 3:
+      decode_op_r(id_src, decinfo.isa.instr.rs1, true);
+      decode_op_r(id_dest, decinfo.isa.instr.rd, false);
+      decode_op_csr(id_src2, decinfo.isa.instr.csr, true);
+
+      print_Dop(id_src->str, OP_STR_SIZE, "%d(%s)", id_src->val, reg_name(id_src->reg, 4));
+      break;
+    case 5:
+    case 6:
+    case 7:
+      decode_op_i(id_src, decinfo.isa.instr.rs1, true);
+      decode_op_r(id_dest, decinfo.isa.instr.rd, false);
+      decode_op_csr(id_src2, decinfo.isa.instr.csr, true);
+      break;
+    default: assert(0);
+  }
 }

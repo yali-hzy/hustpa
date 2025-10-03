@@ -11,8 +11,11 @@ typedef struct {
   } gpr[32];
 
   vaddr_t pc;
+  rtlreg_t stvec, sepc, scause, sstatus;
 
 } CPU_state;
+
+extern CPU_state cpu;
 
 static inline int check_reg_index(int index) {
   assert(index >= 0 && index < 32);
@@ -21,10 +24,30 @@ static inline int check_reg_index(int index) {
 
 #define reg_l(index) (cpu.gpr[check_reg_index(index)]._32)
 
+static inline rtlreg_t* csr_rtl(int index) {
+  switch (index) {
+    case 0x105: return &cpu.stvec;
+    case 0x141: return &cpu.sepc;
+    case 0x142: return &cpu.scause;
+    case 0x100: return &cpu.sstatus;
+    default: assert(0);
+  }
+}
+
 static inline const char* reg_name(int index, int width) {
   extern const char* regsl[];
   assert(index >= 0 && index < 32);
   return regsl[index];
+}
+
+static inline const char* csr_name(int index) {
+  switch (index) {
+    case 0x105: return "stvec";
+    case 0x141: return "sepc";
+    case 0x142: return "scause";
+    case 0x100: return "sstatus";
+    default: assert(0);
+  }
 }
 
 void isa_reg_display();
