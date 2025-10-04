@@ -9,8 +9,22 @@
 # define Elf_Phdr Elf32_Phdr
 #endif
 
+size_t ramdisk_read(void *buf, size_t offset, size_t len);
+
 static uintptr_t loader(PCB *pcb, const char *filename) {
-  TODO();
+  Elf_Ehdr ehdr;
+  ramdisk_read(&ehdr, 0, sizeof(ehdr));
+  uint64_t phoff = ehdr.e_phoff;
+  uint16_t phnum = ehdr.e_phnum;
+  uint16_t phentsize = ehdr.e_phentsize;
+  for (int i = 0; i < phnum; i++) {
+    Elf_Phdr phdr;
+    ramdisk_read(&phdr, phoff + i * phentsize, sizeof(phdr));
+    if (phdr.p_type == PT_LOAD) {
+      ramdisk_read((void *)phdr.p_vaddr, phdr.p_offset, phdr.p_filesz);
+      memset((void *)(phdr.p_vaddr + phdr.p_filesz), 0, phdr.p_memsz - phdr.p_filesz);
+    }
+  }
   return 0;
 }
 
