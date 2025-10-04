@@ -26,7 +26,7 @@ _Context* do_syscall(_Context *c) {
       _halt(a[1]);
       break;
     case SYS_write:
-      c->GPRx = sys_write(a[1], a[2], a[3]);
+      c->GPRx = sys_write(a[1], (const void *)a[2], a[3]);
       break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }
