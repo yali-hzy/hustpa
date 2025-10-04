@@ -6,6 +6,8 @@ static _Context* do_event(_Event e, _Context* c) {
       printf("handle yield event\n");
       break;
     }
+    case _EVENT_SYSCALL:
+      return do_syscall(c);
     default: panic("Unhandled event ID = %d", e.event);
   }
 

@@ -10,7 +10,7 @@ _Context* __am_irq_handle(_Context *c) {
     _Event ev = {0};
     switch (c->cause) {
       case 8:
-        if (c->gpr[17] == (uintptr_t)-1) { // a7 == -1
+        if (c->GPR1 == (uintptr_t)-1) { // a7 == -1
           ev.event = _EVENT_YIELD;
         } else {
           ev.event = _EVENT_SYSCALL;
