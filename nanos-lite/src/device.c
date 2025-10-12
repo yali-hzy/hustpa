@@ -17,8 +17,20 @@ static const char *keyname[256] __attribute__((used)) = {
   _KEYS(NAME)
 };
 
+#define KEYDOWN_MASK 0x8000
+
 size_t events_read(void *buf, size_t offset, size_t len) {
-  return 0;
+  int key = read_key();
+  if (key == _KEY_NONE) {
+    int t = uptime();
+    return sprintf(buf, "t %d\n", t);
+  } else {
+    if (key & KEYDOWN_MASK) {
+      key &= ~KEYDOWN_MASK;
+      return sprintf(buf, "kd %s\n", keyname[key]);
+    } else
+      return sprintf(buf, "ku %s\n", keyname[key]);
+  }
 }
 
 static char dispinfo[128] __attribute__((used)) = {};
