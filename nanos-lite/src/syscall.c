@@ -1,13 +1,25 @@
 #include "common.h"
 #include "syscall.h"
+#include "fs.h"
+
+int sys_open(const char *pathname, int flags, int mode) {
+  return fs_open(pathname, flags, mode);
+}
+
+int sys_read(int fd, void *buf, size_t count) {
+  return fs_read(fd, buf, count);
+}
 
 int sys_write(int fd, const void *buf, size_t count) {
-  if (fd == 1 || fd == 2) {
-    for (int i = 0; i < count; i ++)
-      _putc(((const char *)buf)[i]);
-    return count;
-  }
-  return -1;
+  return fs_write(fd, buf, count);
+}
+
+int sys_lseek(int fd, size_t offset, int whence) {
+  return fs_lseek(fd, offset, whence);
+}
+
+int sys_close(int fd) {
+  return fs_close(fd);
 }
 
 int sys_brk(void *addr) {
@@ -29,8 +41,20 @@ _Context* do_syscall(_Context *c) {
     case SYS_exit:
       _halt(a[1]);
       break;
+    case SYS_open:
+      c->GPRx = sys_open((const char *)a[1], a[2], a[3]);
+      break;
+    case SYS_read:
+      c->GPRx = sys_read(a[1], (void *)a[2], a[3]);
+      break;
     case SYS_write:
       c->GPRx = sys_write(a[1], (const void *)a[2], a[3]);
+      break;
+    case SYS_lseek:
+      c->GPRx = sys_lseek(a[1], a[2], a[3]);
+      break;
+    case SYS_close:
+      c->GPRx = sys_close(a[1]);
       break;
     case SYS_brk:
       c->GPRx = sys_brk((void *)a[1]);
