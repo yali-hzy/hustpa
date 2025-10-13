@@ -1,6 +1,7 @@
 #include "monitor/monitor.h"
 #include "monitor/expr.h"
 #include "monitor/watchpoint.h"
+#include "monitor/diff-test.h"
 #include "nemu.h"
 
 #include <stdlib.h>
