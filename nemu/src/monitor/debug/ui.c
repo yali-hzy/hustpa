@@ -132,6 +132,14 @@ static int cmd_d(char *args) {
 
 static int cmd_help(char *args);
 
+static int cmd_detach(char *args) {
+  difftest_detach();
+}
+
+static int cmd_attach(char *args) {
+  difftest_attach();
+}
+
 static struct {
   char *name;
   char *description;
@@ -148,6 +156,9 @@ static struct {
   { "x", "Evaluate EXPR as an address and print N consecutive 4-byte values from that memory location in hexadecimal", cmd_x},
   { "w", "Pause program execution when the value of expression EXPR changes", cmd_w},
   { "d", "Delete the watchpoint with sequence number N", cmd_d},
+
+  { "detach", "Exit DiffTest mode", cmd_detach},
+  { "attach", "Enter DiffTest mode", cmd_attach},
 
 };
 

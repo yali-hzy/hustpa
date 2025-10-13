@@ -1,6 +1,7 @@
 #include "common.h"
 #include "syscall.h"
 #include "fs.h"
+#include "proc.h"
 
 int sys_open(const char *pathname, int flags, int mode) {
   return fs_open(pathname, flags, mode);
@@ -26,6 +27,11 @@ int sys_brk(void *addr) {
   return 0;
 }
 
+int sys_execve(const char *fname, char * const argv[], char *const envp[]) {
+  naive_uload(current, fname);
+  return -1;
+}
+
 _Context* do_syscall(_Context *c) {
   uintptr_t a[4];
   a[0] = c->GPR1;
@@ -39,7 +45,7 @@ _Context* do_syscall(_Context *c) {
       c->GPRx = 0;
       break;
     case SYS_exit:
-      _halt(a[1]);
+      sys_execve("/bin/init", NULL, NULL);
       break;
     case SYS_open:
       c->GPRx = sys_open((const char *)a[1], a[2], a[3]);
@@ -58,6 +64,9 @@ _Context* do_syscall(_Context *c) {
       break;
     case SYS_brk:
       c->GPRx = sys_brk((void *)a[1]);
+      break;
+    case SYS_execve:
+      c->GPRx = sys_execve((const char *)a[1], (char * const *)a[2], (char * const *)a[3]);
       break;
     default: panic("Unhandled syscall ID = %d", a[0]);
   }

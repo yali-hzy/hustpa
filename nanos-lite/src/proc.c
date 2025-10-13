@@ -25,7 +25,7 @@ void init_proc() {
   Log("Initializing processes...");
 
   // load program here
-  naive_uload(current, "/bin/pal");
+  naive_uload(current, "/bin/init");
 }
 
 _Context* schedule(_Context *prev) {
