@@ -135,10 +135,12 @@ static int cmd_help(char *args);
 
 static int cmd_detach(char *args) {
   difftest_detach();
+  return 0;
 }
 
 static int cmd_attach(char *args) {
   difftest_attach();
+  return 0;
 }
 
 static struct {
