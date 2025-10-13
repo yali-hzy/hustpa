@@ -12,7 +12,7 @@ typedef struct {
   WriteFn write;
 } Finfo;
 
-enum {FD_STDIN, FD_STDOUT, FD_STDERR, FD_FB};
+enum {FD_STDIN, FD_STDOUT, FD_STDERR, FD_EVENTS, FD_FB, FD_FBSYNC, FD_DISPINFO, FD_FILES};
 
 size_t invalid_read(void *buf, size_t offset, size_t len) {
   panic("should not reach here");
@@ -30,6 +30,9 @@ static Finfo file_table[] __attribute__((used)) = {
   {"stdout", 0, 0, 0, invalid_read, serial_write},
   {"stderr", 0, 0, 0, invalid_read, serial_write},
   {"/dev/events", 0, 0, 0, events_read, invalid_write},
+  {"/dev/fb", 0, 0, 0, invalid_read, fb_write},
+  {"/dev/fbsync", 0, 0, 0, invalid_read, fbsync_write},
+  {"/proc/dispinfo", 128, 0, 0, dispinfo_read, invalid_write},
 #include "files.h"
 };
 
@@ -37,6 +40,9 @@ static Finfo file_table[] __attribute__((used)) = {
 
 void init_fs() {
   // TODO: initialize the size of /dev/fb
+  int W = screen_width();
+  int H = screen_height();
+  file_table[FD_FB].size = W * H * sizeof(uint32_t);
 }
 
 int fs_open(const char *pathname, int flags, int mode) {
@@ -52,8 +58,7 @@ int fs_open(const char *pathname, int flags, int mode) {
 size_t fs_read(int fd, void *buf, size_t len) {
   if (fd < 0 || fd >= NR_FILES)
     return -1;
-  if (file_table[fd].open_offset >= file_table[fd].size && (file_table[fd].name[0] == '/' &&
-      strcmp(file_table[fd].name, "/dev/events") != 0))
+  if (file_table[fd].open_offset >= file_table[fd].size && fd >= FD_FILES)
     return 0;
   int ret = 0;
   if (file_table[fd].read)
@@ -73,9 +78,11 @@ size_t fs_write(int fd, const void *buf, size_t len) {
   if (fd < 0 || fd >= NR_FILES)
     return -1;
   int ret = 0;
-  if (file_table[fd].write)
+  if (file_table[fd].write) {
     ret = file_table[fd].write(buf, file_table[fd].open_offset, len);
-  else {
+    if (fd == FD_FB)
+      file_table[fd].open_offset += ret;
+  } else {
     int offset = file_table[fd].disk_offset + file_table[fd].open_offset;
     int write_len = len;
     if (file_table[fd].open_offset + len > file_table[fd].size)

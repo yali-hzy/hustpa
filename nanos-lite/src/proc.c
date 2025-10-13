@@ -25,7 +25,7 @@ void init_proc() {
   Log("Initializing processes...");
 
   // load program here
-  naive_uload(current, "/bin/events");
+  naive_uload(current, "/bin/bmptest");
 }
 
 _Context* schedule(_Context *prev) {
