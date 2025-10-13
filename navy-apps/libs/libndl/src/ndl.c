@@ -36,6 +36,8 @@ int NDL_OpenDisplay(int w, int h) {
     assert(screen_h >= canvas_h);
     pad_x = (screen_w - canvas_w) / 2;
     pad_y = (screen_h - canvas_h) / 2;
+    printf("screen: %dx%d, canvas: %dx%d, pad: %d,%d\n",
+        screen_w, screen_h, canvas_w, canvas_h, pad_x, pad_y);
     fbdev = fopen("/dev/fb", "w"); assert(fbdev);
     evtdev = fopen("/dev/events", "r"); assert(evtdev);
     fbsyncdev = fopen("/dev/fbsync", "w"); assert(fbsyncdev);
