@@ -20,6 +20,7 @@ int read_key() {
 }
 
 void draw_rect(uint32_t *pixels, int x, int y, int w, int h) {
+  printf("draw_rect: x=%d, y=%d, w=%d, h=%d\n", x, y, w, h);
   _DEV_VIDEO_FBCTL_t ctl = (_DEV_VIDEO_FBCTL_t) {
     .pixels = pixels,
     .x = x, .y = y, .w = w, .h = h,
