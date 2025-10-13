@@ -55,7 +55,7 @@ int NDL_LoadBitmap(NDL_Bitmap *bmp, const char *filename) {
   bmp->h = h;
   bmp->pixels = pixels;
   printf("Load bitmap %s: %dx%d\n", filename, w, h);
-  for (int i = 0; i < 10 && i < w * h; i ++) {
+  for (int i = 0; i < w * h; i ++) {
     printf("%08x ", pixels[i]);
   }
   printf("\n");
