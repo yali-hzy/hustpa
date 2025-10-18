@@ -11,9 +11,9 @@ static paddr_t page_translate(vaddr_t addr) {
   uint32_t ptab_idx = PTX(addr);
   uint32_t offset    = OFF(addr);
 
-  PDE pde = ((PDE *)PTE_ADDR(cpu.satp))[pdir_idx];
+  PDE pde = ((PDE *)cpu.satp)[pdir_idx];
   assert(pde & PTE_V);
-  PTE *ptab = (PTE *)PTE_ADDR(pde);
+  PTE *ptab = (PTE *)(uintptr_t)PTE_ADDR(pde);
 
   PTE pte = ptab[ptab_idx];
   assert(pte & PTE_V);
