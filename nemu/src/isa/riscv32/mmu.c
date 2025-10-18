@@ -1,9 +1,33 @@
 #include "nemu.h"
+#include "../../nexus-am/am/include/riscv32.h"
+
+#define STAP_MODE_SV32 0x80000000
+
+static paddr_t page_translate(vaddr_t addr) {
+  if ((cpu.satp & STAP_MODE_SV32) == 0)
+    return addr;
+
+  uint32_t pdir_idx = PDX(addr);
+  uint32_t ptab_idx = PTX(addr);
+  uint32_t offset    = OFF(addr);
+
+  PDE pde = ((PDE *)PTE_ADDR(cpu.satp))[pdir_idx];
+  assert(pde & PTE_V);
+  PTE *ptab = (PTE *)PTE_ADDR(pde);
+
+  PTE pte = ptab[ptab_idx];
+  assert(pte & PTE_V);
+  paddr_t paddr = PTE_ADDR(pte) | offset;
+
+  return paddr;
+}
 
 uint32_t isa_vaddr_read(vaddr_t addr, int len) {
-  return paddr_read(addr, len);
+  paddr_t paddr = page_translate(addr);
+  return paddr_read(paddr, len);
 }
 
 void isa_vaddr_write(vaddr_t addr, uint32_t data, int len) {
-  paddr_write(addr, data, len);
+  paddr_t paddr = page_translate(addr);
+  paddr_write(paddr, data, len);
 }

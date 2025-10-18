@@ -11,7 +11,7 @@ typedef struct {
   } gpr[32];
 
   vaddr_t pc;
-  rtlreg_t stvec, sepc, scause, sstatus;
+  rtlreg_t stvec, sepc, scause, sstatus, satp;
 
 } CPU_state;
 
@@ -30,6 +30,7 @@ static inline rtlreg_t* csr_rtl(int index) {
     case 0x141: return &cpu.sepc;
     case 0x142: return &cpu.scause;
     case 0x100: return &cpu.sstatus;
+    case 0x180: return &cpu.satp;
     default: assert(0);
   }
 }
@@ -46,6 +47,7 @@ static inline const char* csr_name(int index) {
     case 0x141: return "sepc";
     case 0x142: return "scause";
     case 0x100: return "sstatus";
+    case 0x180: return "satp";
     default: assert(0);
   }
 }
