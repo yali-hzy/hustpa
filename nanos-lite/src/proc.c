@@ -21,6 +21,7 @@ void hello_fun(void *arg) {
 
 void init_proc() {
   context_kload(&pcb[0], (void *)hello_fun);
+  printf("Initial process PCB at %p cp = %p\n", &pcb[0], pcb[0].cp);
   switch_boot_pcb();
 
   // Log("Initializing processes...");
