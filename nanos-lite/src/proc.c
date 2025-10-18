@@ -22,20 +22,11 @@ void hello_fun(void *arg) {
 void init_proc() {
   context_kload(&pcb[0], (void *)hello_fun);
   switch_boot_pcb();
-
-  // Log("Initializing processes...");
-
-  // // load program here
-  // naive_uload(current, "/bin/init");
+  context_uload(&pcb[1], "/bin/init");
 }
 
 _Context* schedule(_Context *prev) {
-  // save the context pointer
   current->cp = prev;
-
-  // always select pcb[0] as the new process
-  current = &pcb[0];
-
-  // then return the new context
+  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   return current->cp;
 }
