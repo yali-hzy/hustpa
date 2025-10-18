@@ -61,7 +61,7 @@ int _protect(_AddressSpace *as) {
   as->ptr = updir;
   // map kernel space
   for (int i = 0; i < NR_PDE; i ++) {
-    updir[i] = kpdirs[i];
+    // updir[i] = kpdirs[i];
   }
 
   return 0;
