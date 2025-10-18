@@ -15,14 +15,19 @@ static paddr_t page_translate(vaddr_t addr) {
   printf("  pdir_idx = %d, ptab_idx = %d, offset = %d\n", pdir_idx, ptab_idx, offset);
 
   printf("satp = 0x%x\n", cpu.satp);
-  intptr_t kpdir = (intptr_t)(cpu.satp & 0x003fffff) << 12;
+  paddr_t kpdir = (cpu.satp & 0x003fffff) << 12;
   printf("kpdir = %p\n", (void *)kpdir);
-  PDE pde = ((PDE *)kpdir)[pdir_idx];
+  PDE pde = paddr_read(kpdir + pdir_idx * sizeof(PDE), sizeof(PDE));
   assert(pde & PTE_V);
   printf("  pde = 0x%x\n", pde);
-  PTE *ptab = (PTE *)(intptr_t)PTE_ADDR(pde);
+  PTE pte = paddr_read(PTE_ADDR(pde) + ptab_idx * sizeof(PTE), sizeof(PTE));
+  // printf("kpdir = %p\n", (void *)kpdir);
+  // PDE pde = paddr_read(kpdir + pdir_idx * sizeof(PDE), sizeof(PDE));
+  // assert(pde & PTE_V);
+  // printf("  pde = 0x%x\n", pde);
+  // PTE *ptab = (PTE *)(intptr_t)PTE_ADDR(pde);
 
-  PTE pte = ptab[ptab_idx];
+  // PTE pte = paddr_read((paddr_t)(ptab) + ptab_idx * sizeof(PTE), sizeof(PTE));
   assert(pte & PTE_V);
   paddr_t paddr = PTE_ADDR(pte) | offset;
 
