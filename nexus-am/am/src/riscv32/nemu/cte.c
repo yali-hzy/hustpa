@@ -1,6 +1,7 @@
 #include <am.h>
 #include <riscv32.h>
 #include <klib.h>
+#include "../../nanos-lite/include/memory.h"
 
 static _Context* (*user_handler)(_Event, _Context*) = NULL;
 
@@ -42,7 +43,10 @@ int _cte_init(_Context*(*handler)(_Event, _Context*)) {
 }
 
 _Context *_kcontext(_Area stack, void (*entry)(void *), void *arg) {
-  return NULL;
+  _Context *ctx = (_Context *)(PGROUNDDOWN((uintptr_t)(stack.end) - sizeof(_Context)));
+  ctx->epc = (uintptr_t)entry;
+  ctx->gpr[10] = (uintptr_t)arg;
+  return ctx;
 }
 
 void _yield() {

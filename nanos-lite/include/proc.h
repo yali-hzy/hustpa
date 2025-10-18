@@ -19,5 +19,7 @@ typedef union {
 extern PCB *current;
 
 void naive_uload(PCB *pcb, const char *filename);
+void context_kload(PCB *pcb, void *entry);
+_Context* schedule(_Context *prev);
 
 #endif
