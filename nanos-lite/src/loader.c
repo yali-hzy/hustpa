@@ -28,7 +28,8 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       long file_end = phdr.p_vaddr + phdr.p_filesz;
       for (long va = PGROUNDDOWN(phdr.p_vaddr); va < phend; va += PGSIZE) {
         void *page = new_page(1);
-        _map(&pcb->as, va, page, 0);
+        _map(&pcb->as, (void *)va, (void *)page, 
+             _PROT_READ | _PROT_WRITE | _PROT_EXEC);
         void *pa = page;
         int start = va < phdr.p_vaddr ? phdr.p_vaddr - va : 0;
         int map_end = PGSIZE;
