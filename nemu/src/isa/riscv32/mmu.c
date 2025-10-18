@@ -11,6 +11,9 @@ static paddr_t page_translate(vaddr_t addr) {
   uint32_t ptab_idx = PTX(addr);
   uint32_t offset    = OFF(addr);
 
+  printf("page_translate va = 0x%x\n", addr);
+  printf("  pdir_idx = %d, ptab_idx = %d, offset = %d\n", pdir_idx, ptab_idx, offset);
+
   printf("satp = 0x%x\n", cpu.satp);
   intptr_t kpdir = (intptr_t)(cpu.satp & 0x003fffff) << 12;
   printf("kpdir = %p\n", (void *)kpdir);
