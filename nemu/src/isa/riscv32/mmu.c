@@ -19,6 +19,9 @@ static paddr_t page_translate(vaddr_t addr) {
   assert(pte & PTE_V);
   paddr_t paddr = PTE_ADDR(pte) | offset;
 
+  printf("page_translate va = 0x%x to pa = 0x%x\n", addr, paddr);
+  printf("  pde = 0x%x, pte = 0x%x\n", pde, pte);
+
   return paddr;
 }
 
