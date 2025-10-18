@@ -11,6 +11,7 @@
 #endif
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
+  _protect(&pcb->as);
   Elf_Ehdr ehdr;
   int fd = fs_open(filename, 0, 0);
   fs_read(fd, &ehdr, sizeof(ehdr));
@@ -23,8 +24,26 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
     fs_read(fd, &phdr, sizeof(phdr));
     if (phdr.p_type == PT_LOAD) {
       fs_lseek(fd, phdr.p_offset, SEEK_SET);
-      fs_read(fd, (void *)phdr.p_vaddr, phdr.p_filesz);
-      memset((void *)(phdr.p_vaddr + phdr.p_filesz), 0, phdr.p_memsz - phdr.p_filesz);
+      long phend = phdr.p_vaddr + phdr.p_memsz;
+      long file_end = phdr.p_vaddr + phdr.p_filesz;
+      for (long va = PGROUNDDOWN(phdr.p_vaddr); va < phend; va += PGSIZE) {
+        void *page = new_page(1);
+        _map(&pcb->as, va, page, 0);
+        void *pa = page;
+        int start = va < phdr.p_vaddr ? phdr.p_vaddr - va : 0;
+        int map_end = PGSIZE;
+        int read_end = PGSIZE;
+        if (va + PGSIZE > phend)
+          map_end = phend - va;
+        if (va > file_end)
+          read_end = start;
+        else if (va + PGSIZE > file_end)
+          read_end = file_end - va;
+        int len = read_end - start;
+        fs_read(fd, pa + start, len);
+        if (map_end > read_end)
+          memset(pa + read_end, 0, map_end - read_end);
+      }
     }
   }
   fs_close(fd);

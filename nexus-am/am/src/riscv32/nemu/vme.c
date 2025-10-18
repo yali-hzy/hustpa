@@ -83,6 +83,27 @@ void __am_switch(_Context *c) {
 }
 
 int _map(_AddressSpace *as, void *va, void *pa, int prot) {
+  PDE *updir = (PDE*)as->ptr;
+  uint32_t pdir_idx = PDX(va);
+  uint32_t ptab_idx = PTX(va);
+
+  PTE *ptab;
+  if (updir[pdir_idx] & PTE_V)
+    ptab = (PTE*)((updir[pdir_idx] >> 10) << PGSHFT);
+  else {
+    ptab = (PTE*)(pgalloc_usr(1));
+    for (int i = 0; i < NR_PTE; i ++)
+      ptab[i] = 0;
+    updir[pdir_idx] = ((uintptr_t)ptab >> PGSHFT << 10) | PTE_V;
+  }
+
+  int pte_flags = PTE_V;
+  if (prot & _PROT_READ)  pte_flags |= PTE_R;
+  if (prot & _PROT_WRITE) pte_flags |= PTE_W;
+  if (prot & _PROT_EXEC)  pte_flags |= PTE_X;
+
+  ptab[ptab_idx] = (((uintptr_t)pa) >> PGSHFT << 10) | pte_flags;
+
   return 0;
 }
 
@@ -92,5 +113,6 @@ _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack, void *entry, 
   context->gpr[10] = 0; // a0
   context->gpr[11] = (uintptr_t)args; // a1
   context->gpr[12] = 0; // a2
+  context->as = as;
   return context;
 }
