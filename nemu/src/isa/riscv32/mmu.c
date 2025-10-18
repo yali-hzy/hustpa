@@ -12,7 +12,9 @@ static paddr_t page_translate(vaddr_t addr) {
   uint32_t offset    = OFF(addr);
 
   printf("satp = 0x%x\n", cpu.satp);
-  PDE pde = ((PDE *)(intptr_t)cpu.satp)[pdir_idx];
+  intptr_t kpdir = (intptr_t)(cpu.satp & 0x003fffff) << 12;
+  printf("kpdir = %p\n", (void *)kpdir);
+  PDE pde = ((PDE *)kpdir)[pdir_idx];
   assert(pde & PTE_V);
   printf("  pde = 0x%x\n", pde);
   PTE *ptab = (PTE *)(intptr_t)PTE_ADDR(pde);
