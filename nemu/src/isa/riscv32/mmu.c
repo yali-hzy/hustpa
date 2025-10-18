@@ -13,10 +13,10 @@ static paddr_t page_translate(vaddr_t addr) {
 
   paddr_t kpdir = (cpu.satp & 0x003fffff) << 12;
   PDE pde = paddr_read(kpdir + pdir_idx * sizeof(PDE), sizeof(PDE));
-  assert(pde & PTE_V);
+  Assert(pde & PTE_V, "Invalid PDE (0x%08x) for vaddr 0x%08x at pc = 0x%08x", pde, addr, cpu.pc);
 
   PTE pte = paddr_read(PTE_ADDR(pde) + ptab_idx * sizeof(PTE), sizeof(PTE));
-  assert(pte & PTE_V);
+  Assert(pte & PTE_V, "Invalid PTE (0x%08x) for vaddr 0x%08x at pc = 0x%08x", pte, addr, cpu.pc);
 
   paddr_t paddr = PTE_ADDR(pte) | offset;
   return paddr;
