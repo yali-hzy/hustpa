@@ -22,7 +22,6 @@ _Context* __am_irq_handle(_Context *c) {
     }
 
     next = user_handler(ev, c);
-    printf("irq handle called! event = %d, next = %p\n", ev.event, next);
     if (next == NULL) {
       next = c;
     }

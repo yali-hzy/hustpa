@@ -21,7 +21,6 @@ void hello_fun(void *arg) {
 
 void init_proc() {
   context_kload(&pcb[0], (void *)hello_fun);
-  printf("Initial process PCB at %p cp = %p\n", &pcb[0], pcb[0].cp);
   switch_boot_pcb();
 
   // Log("Initializing processes...");
@@ -31,7 +30,6 @@ void init_proc() {
 }
 
 _Context* schedule(_Context *prev) {
-  printf("Schedule called! pcb = %p, prev = %p\n", current, prev);
   // save the context pointer
   current->cp = prev;
 
