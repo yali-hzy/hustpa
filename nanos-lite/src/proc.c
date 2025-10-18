@@ -23,10 +23,10 @@ void init_proc() {
   context_kload(&pcb[0], (void *)hello_fun);
   switch_boot_pcb();
 
-  Log("Initializing processes...");
+  // Log("Initializing processes...");
 
-  // load program here
-  naive_uload(current, "/bin/init");
+  // // load program here
+  // naive_uload(current, "/bin/init");
 }
 
 _Context* schedule(_Context *prev) {
