@@ -30,6 +30,7 @@ void init_proc() {
 }
 
 _Context* schedule(_Context *prev) {
+  printf("Schedule called! pcb = %p, prev = %p\n", current, prev);
   // save the context pointer
   current->cp = prev;
 
