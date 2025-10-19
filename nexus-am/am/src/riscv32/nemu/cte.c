@@ -3,11 +3,14 @@
 #include <klib.h>
 #include "../../nanos-lite/include/memory.h"
 
+#define IRQ_TIMER 0x80000005
+
 static _Context* (*user_handler)(_Event, _Context*) = NULL;
 
 _Context* __am_irq_handle(_Context *c) {
   __am_get_cur_as(c);
   _Context *next = c;
+  printf("irq: cause = 0x%08x\n", c->cause);
   if (user_handler) {
     _Event ev = {0};
     switch (c->cause) {
@@ -19,6 +22,7 @@ _Context* __am_irq_handle(_Context *c) {
         }
         c->epc += 4;
         break;
+      case IRQ_TIMER: ev.event = _EVENT_IRQ_TIMER; break;
       default: ev.event = _EVENT_ERROR; break;
     }
 

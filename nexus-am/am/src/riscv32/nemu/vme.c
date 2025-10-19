@@ -116,6 +116,7 @@ _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack, void *entry, 
   context->gpr[11] = (uintptr_t)args; // a1
   context->gpr[12] = 0; // a2
   context->as = as;
+  context->status = 1 << 1; // enable SIE
   return context;
 }
 

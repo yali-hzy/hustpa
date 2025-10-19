@@ -11,7 +11,32 @@ typedef struct {
   } gpr[32];
 
   vaddr_t pc;
-  rtlreg_t stvec, sepc, scause, sstatus, satp;
+  rtlreg_t stvec, sepc, scause;
+
+  union {
+    rtlreg_t _32;
+    struct {
+      rtlreg_t UIE       :  1;
+      rtlreg_t SIE       :  1;
+      rtlreg_t zero3_2   :  2;
+      rtlreg_t UPIE      :  1;
+      rtlreg_t SPIE      :  1;
+      rtlreg_t zero7_6   :  2;
+      rtlreg_t SPP       :  1;
+      rtlreg_t zero12_9  :  4;
+      rtlreg_t FS        :  2;
+      rtlreg_t XS        :  2;
+      rtlreg_t zero17    :  1;
+      rtlreg_t SUM       :  1;
+      rtlreg_t MXR       :  1;
+      rtlreg_t zero30_20 : 11;
+      rtlreg_t SD        :  1;
+    };
+  } sstatus;
+
+  rtlreg_t satp;
+
+  bool INTR;
 
 } CPU_state;
 

@@ -5,6 +5,8 @@ make_EHelper(env) {
     raise_intr(8, *pc - 4);
   } else if (decinfo.isa.instr.csr == 0x102) { // sret
     decinfo.jmp_pc = cpu.sepc;
+    cpu.sstatus.SIE = cpu.sstatus.SPIE;
+    cpu.sstatus.SPIE = 1;
     rtl_j(cpu.sepc);
   } else {
     assert(0);
