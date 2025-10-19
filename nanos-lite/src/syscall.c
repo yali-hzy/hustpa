@@ -30,7 +30,7 @@ int sys_brk(void *addr) {
 }
 
 int sys_execve(const char *fname, char * const argv[], char *const envp[]) {
-  naive_uload(current, fname);
+  context_uload(current, fname);
   return -1;
 }
 
