@@ -24,7 +24,6 @@ int sys_close(int fd) {
 }
 
 int sys_brk(void *addr) {
-  printf("sys_brk: addr = %p, current->max_brk = %p\n", addr, (void *)current->max_brk);
   if (PGROUNDDOWN((uintptr_t)addr) > PGROUNDDOWN(current->max_brk)) {
     size_t size = PGROUNDUP((uintptr_t)addr) - PGROUNDUP(current->max_brk);
     size_t npages = size / PGSIZE;
@@ -35,7 +34,7 @@ int sys_brk(void *addr) {
     }
   }
   if ((uintptr_t)addr > current->max_brk)
-    current->max_brk = addr;
+    current->max_brk = (uintptr_t)addr;
   return 0;
 }
 
