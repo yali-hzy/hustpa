@@ -17,7 +17,7 @@ void free_page(void *p) {
 /* The brk() system call handler. */
 int mm_brk(uintptr_t brk, intptr_t increment) {
   uintptr_t addr = brk + increment;
-  if (PGROUNDDOWN(addr) > PGROUNDDOWN(brk)) {
+  if (PGROUNDUP(addr) > PGROUNDUP(brk)) {
     size_t size = PGROUNDUP(addr) - PGROUNDUP(brk);
     size_t npages = size / PGSIZE;
     for (size_t i = 0; i < npages; i ++) {
