@@ -86,6 +86,8 @@ void __am_switch(_Context *c) {
 
 int _map(_AddressSpace *as, void *va, void *pa, int prot) {
   PDE *updir = (PDE*)as->ptr;
+  printf("_map: va = %p, pa = %p, prot = %d\n", va, pa, prot);
+  printf("    updir = %p\n", updir);
   uint32_t pdir_idx = PDX(va);
   uint32_t ptab_idx = PTX(va);
 
