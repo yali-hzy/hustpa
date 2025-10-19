@@ -106,6 +106,8 @@ int _map(_AddressSpace *as, void *va, void *pa, int prot) {
   if (prot & _PROT_WRITE) pte_flags |= PTE_W;
   if (prot & _PROT_EXEC)  pte_flags |= PTE_X;
 
+  printf("    ptab = %p, ptab_idx = %d\n", ptab, ptab_idx);
+  printf("    existing pte = %x\n", ptab[ptab_idx]);
   assert(!(ptab[ptab_idx] & PTE_V));
 
   ptab[ptab_idx] = (((uintptr_t)pa) >> PGSHFT << 10) | pte_flags;
