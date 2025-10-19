@@ -27,6 +27,7 @@ int mm_brk(uintptr_t brk, intptr_t increment) {
     }
   }
   current->max_brk = addr;
+  _halt(0);
   return 0;
 }
 
