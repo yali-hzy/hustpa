@@ -21,7 +21,7 @@ void hello_fun(void *arg) {
 
 void init_proc() {
   // context_kload(&pcb[0], (void *)hello_fun);
-  context_uload(&pcb[0], "/bin/hello");
+  // context_uload(&pcb[0], "/bin/hello");
   switch_boot_pcb();
   context_uload(&pcb[1], "/bin/pal");
 }
@@ -29,10 +29,11 @@ void init_proc() {
 _Context* schedule(_Context *prev) {
   static int times = 0;
   current->cp = prev;
-  if (times % 100 == 0)
-    current = &pcb[0];
-  else
-    current = &pcb[1];
+  // if (times % 100 == 0)
+  //   current = &pcb[0];
+  // else
+  //   current = &pcb[1];
+  current = &pcb[1];
   times ++;
   return current->cp;
 }
