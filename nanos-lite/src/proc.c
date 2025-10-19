@@ -20,14 +20,13 @@ void hello_fun(void *arg) {
 }
 
 void init_proc() {
-  // context_kload(&pcb[0], (void *)hello_fun);
+  context_kload(&pcb[0], (void *)hello_fun);
   switch_boot_pcb();
   context_uload(&pcb[1], "/bin/init");
 }
 
 _Context* schedule(_Context *prev) {
   current->cp = prev;
-  // current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
-  current = &pcb[1];
+  current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   return current->cp;
 }
