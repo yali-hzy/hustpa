@@ -45,6 +45,8 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
         if (map_end > read_end)
           memset(pa + read_end, 0, map_end - read_end);
       }
+      if ((phdr.p_flags & PF_W) && pcb->max_brk < phend)
+        pcb->max_brk = phend;
     }
   }
   fs_close(fd);
