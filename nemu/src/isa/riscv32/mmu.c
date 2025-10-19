@@ -12,6 +12,7 @@ static paddr_t page_translate(vaddr_t addr) {
   uint32_t offset    = OFF(addr);
 
   paddr_t kpdir = (cpu.satp & 0x003fffff) << 12;
+  printf("kpdir = 0x%08x\n", kpdir);
   PDE pde = paddr_read(kpdir + pdir_idx * sizeof(PDE), sizeof(PDE));
   Assert(pde & PTE_V, "Invalid PDE (0x%08x) for vaddr 0x%08x at pc = 0x%08x", pde, addr, cpu.pc);
 
