@@ -11,9 +11,9 @@ static paddr_t page_translate(vaddr_t addr) {
   uint32_t ptab_idx = PTX(addr);
   uint32_t offset    = OFF(addr);
 
-  paddr_t kpdir = (cpu.satp & 0x003fffff) << 12;
-  PDE pde = paddr_read(kpdir + pdir_idx * sizeof(PDE), sizeof(PDE));
-  Assert(pde & PTE_V, "Invalid PDE (0x%08x) for vaddr 0x%08x at pc = 0x%08x, kpdir = 0x%08x", pde, addr, cpu.pc, kpdir);
+  paddr_t pdir = (cpu.satp & 0x003fffff) << 12;
+  PDE pde = paddr_read(pdir + pdir_idx * sizeof(PDE), sizeof(PDE));
+  Assert(pde & PTE_V, "Invalid PDE (0x%08x) for vaddr 0x%08x at pc = 0x%08x, pdir = 0x%08x", pde, addr, cpu.pc, pdir);
 
   PTE pte = paddr_read(PTE_ADDR(pde) + ptab_idx * sizeof(PTE), sizeof(PTE));
   Assert(pte & PTE_V, "Invalid PTE (0x%08x) for vaddr 0x%08x at pc = 0x%08x", pte, addr, cpu.pc);
