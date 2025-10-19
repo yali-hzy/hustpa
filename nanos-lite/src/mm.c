@@ -1,4 +1,5 @@
 #include "memory.h"
+#include "proc.h"
 
 static void *pf = NULL;
 
@@ -15,6 +16,17 @@ void free_page(void *p) {
 
 /* The brk() system call handler. */
 int mm_brk(uintptr_t brk, intptr_t increment) {
+  uintptr_t addr = brk + increment;
+  if (PGROUNDDOWN(addr) > PGROUNDDOWN(brk)) {
+    size_t size = PGROUNDUP(addr) - PGROUNDUP(brk);
+    size_t npages = size / PGSIZE;
+    for (size_t i = 0; i < npages; i ++) {
+      void *page = new_page(1);
+      _map(&current->as, (void *)(PGROUNDUP(brk) + i * PGSIZE), page,
+           _PROT_READ | _PROT_WRITE | _PROT_EXEC);
+    }
+  }
+  current->max_brk = addr;
   return 0;
 }
 

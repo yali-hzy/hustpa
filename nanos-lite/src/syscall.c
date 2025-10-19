@@ -24,17 +24,8 @@ int sys_close(int fd) {
 }
 
 int sys_brk(void *addr) {
-  if (PGROUNDDOWN((uintptr_t)addr) > PGROUNDDOWN(current->max_brk)) {
-    size_t size = PGROUNDUP((uintptr_t)addr) - PGROUNDUP(current->max_brk);
-    size_t npages = size / PGSIZE;
-    for (size_t i = 0; i < npages; i ++) {
-      void *page = new_page(1);
-      _map(&current->as, (void *)(PGROUNDUP(current->max_brk) + i * PGSIZE), page,
-           _PROT_READ | _PROT_WRITE | _PROT_EXEC);
-    }
-  }
   if ((uintptr_t)addr > current->max_brk)
-    current->max_brk = (uintptr_t)addr;
+    mm_brk(current->max_brk, (uintptr_t)addr - current->max_brk);
   return 0;
 }
 
