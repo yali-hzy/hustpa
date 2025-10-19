@@ -30,6 +30,7 @@ int sys_brk(void *addr) {
 }
 
 int sys_execve(const char *fname, char * const argv[], char *const envp[]) {
+  printf("sys_execve: fname = %s, argv = %p, envp = %p\n", fname, argv, envp);
   context_uload(current, fname);
   return -1;
 }
