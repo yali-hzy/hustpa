@@ -54,7 +54,7 @@ static inline rtlreg_t* csr_rtl(int index) {
     case 0x105: return &cpu.stvec;
     case 0x141: return &cpu.sepc;
     case 0x142: return &cpu.scause;
-    case 0x100: return &cpu.sstatus;
+    case 0x100: return &cpu.sstatus._32;
     case 0x180: return &cpu.satp;
     default: assert(0);
   }
