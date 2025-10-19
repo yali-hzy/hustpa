@@ -64,6 +64,8 @@ void context_kload(PCB *pcb, void *entry) {
   stack.start = pcb->stack;
   stack.end = stack.start + sizeof(pcb->stack);
 
+  set2kpdirs(&pcb->as);
+
   pcb->cp = _kcontext(stack, entry, NULL);
   pcb->cp->as = &pcb->as;
 }

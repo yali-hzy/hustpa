@@ -118,3 +118,7 @@ _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack, void *entry, 
   context->as = as;
   return context;
 }
+
+void set2kpdirs(_AddressSpace *as) {
+  as->ptr = kpdirs;
+}

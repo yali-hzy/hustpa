@@ -86,6 +86,7 @@ _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack,
                                  void *entry, void *args);
 void __am_get_cur_as(_Context *c);
 void __am_switch(_Context *c);
+void set2kpdirs(_AddressSpace *as);
 
 // ================= Multi-Processor Extension (MPE) =================
 
