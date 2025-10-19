@@ -25,13 +25,10 @@ size_t events_read(void *buf, size_t offset, size_t len) {
     int t = uptime();
     return snprintf(buf, len, "t %d\n", t);
   } else {
-    printf("key = %x\n", key);
     if (key & KEYDOWN_MASK) {
       key &= ~KEYDOWN_MASK;
-      assert(key >= 0 && key < 83);
       return snprintf(buf, len, "kd %s %d\n", keyname[key], key);
     } else {
-      assert(key >= 0 && key < 83);
       return snprintf(buf, len, "ku %s %d\n", keyname[key], key);
     }
   }
