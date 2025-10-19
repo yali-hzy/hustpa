@@ -9,6 +9,7 @@ static _Context* (*user_handler)(_Event, _Context*) = NULL;
 
 _Context* __am_irq_handle(_Context *c) {
   __am_get_cur_as(c);
+  printf("irq_handle: cause = %d status = %x epc = %x\n", c->cause, c->status, c->epc);
   _Context *next = c;
   if (user_handler) {
     _Event ev = {0};
