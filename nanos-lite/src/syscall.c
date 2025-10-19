@@ -30,7 +30,6 @@ int sys_brk(void *addr) {
 }
 
 int sys_execve(const char *fname, char * const argv[], char *const envp[]) {
-  printf("sys_execve: fname = %s, argv = %p, envp = %p\n", fname, argv, envp);
   context_uload(current, fname);
   return 0;
 }
@@ -71,7 +70,6 @@ _Context* do_syscall(_Context *c) {
       break;
     case SYS_execve:
       sys_execve((const char *)a[1], (char * const *)a[2], (char * const *)a[3]);
-      printf("c->epc before execve return: %p\n", (void *)c->epc);
       c = current->cp;
       break;
     default: panic("Unhandled syscall ID = %d", a[0]);
