@@ -34,7 +34,9 @@ int sys_brk(void *addr) {
            _PROT_READ | _PROT_WRITE | _PROT_EXEC);
     }
   }
-  return current->max_brk = (uintptr_t)addr;
+  if ((uintptr_t)addr > current->max_brk)
+    current->max_brk = addr;
+  return 0;
 }
 
 int sys_execve(const char *fname, char * const argv[], char *const envp[]) {
