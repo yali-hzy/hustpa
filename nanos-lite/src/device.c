@@ -20,7 +20,6 @@ static const char *keyname[256] __attribute__((used)) = {
 #define KEYDOWN_MASK 0x8000
 
 size_t events_read(void *buf, size_t offset, size_t len) {
-  printf("events_read called\n");
   int key = read_key();
   if (key == _KEY_NONE) {
     int t = uptime();
