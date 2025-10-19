@@ -6,6 +6,7 @@
 #include <time.h>
 #include "syscall.h"
 #include <stdio.h>
+#include <string.h>
 
 // helper macros
 #define _concat(x, y) x ## y
@@ -70,7 +71,7 @@ void *_sbrk(intptr_t increment) {
   void *old_pb = program_break;
   void *new_pb = program_break + increment;
   char buf[100];
-  snprintf(buf, "sbrk: old_pb = %p, increment = %ld, new_pb = %p\n", old_pb, increment, new_pb);
+  sprintf(buf, "sbrk: old_pb = %p, increment = %ld, new_pb = %p\n", old_pb, increment, new_pb);
   _write(1, buf, strlen(buf));
   intptr_t ret = _syscall_(SYS_brk, (intptr_t)new_pb, 0, 0);
   if (ret == 0) {
