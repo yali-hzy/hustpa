@@ -66,6 +66,7 @@ void *_sbrk(intptr_t increment) {
   static void *program_break = NULL;
   if (program_break == NULL)
     program_break = &_end;
+  printf("sbrk: increment = %ld, current break = %p\n", increment, program_break);
   void *old_pb = program_break;
   void *new_pb = program_break + increment;
   intptr_t ret = _syscall_(SYS_brk, (intptr_t)new_pb, 0, 0);
