@@ -24,6 +24,7 @@ int sys_close(int fd) {
 }
 
 int sys_brk(void *addr) {
+  printf("sys_brk: addr = %p, current->max_brk = %p\n", addr, current->max_brk);
   if ((uintptr_t)addr > current->max_brk)
     mm_brk(current->max_brk, (uintptr_t)addr - current->max_brk);
   return 0;
