@@ -5,7 +5,7 @@
 static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
 static PCB pcb_boot = {};
 PCB *current = NULL;
-PCB *fg_pcb = NULL;
+static PCB *fg_pcb = NULL;
 
 void switch_boot_pcb() {
   current = &pcb_boot;
