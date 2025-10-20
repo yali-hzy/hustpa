@@ -317,8 +317,6 @@ int snprintf(char *out, size_t n, const char *fmt, ...) {
   va_start(ap, fmt);
   int ret = printf_core(out, n, fmt, ap, 1);
   va_end(ap);
-  if (ret && out[0] != 't')
-  printf("snprintf: n = %d, ret = %d out = %s\n", n, ret, out);
   return ret;
 }
 

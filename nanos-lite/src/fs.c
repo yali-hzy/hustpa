@@ -57,8 +57,6 @@ int fs_open(const char *pathname, int flags, int mode) {
 }
 
 size_t fs_read(int fd, void *buf, size_t len) {
-  if (fd != FD_EVENTS )
-    printf("fs_read: fd = %d, len = %d\n", fd, len);
   if (fd < 0 || fd >= NR_FILES)
     return -1;
   if (file_table[fd].open_offset >= file_table[fd].size && 

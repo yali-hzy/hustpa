@@ -18,6 +18,5 @@ vaddr_t exec_once(void) {
   isa_exec(&decinfo.seq_pc);
   update_pc();
   if (isa_query_intr()) update_pc();
-  assert(cpu.gpr[0]._32 == 0);
   return decinfo.seq_pc;
 }

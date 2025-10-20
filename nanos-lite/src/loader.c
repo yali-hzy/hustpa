@@ -12,7 +12,6 @@
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
   _protect(&pcb->as);
-  printf("pdir=%p\n", pcb->as.ptr);
   Elf_Ehdr ehdr;
   int fd = fs_open(filename, 0, 0);
   fs_read(fd, &ehdr, sizeof(ehdr));

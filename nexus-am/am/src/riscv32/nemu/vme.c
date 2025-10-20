@@ -86,8 +86,6 @@ void __am_switch(_Context *c) {
 
 int _map(_AddressSpace *as, void *va, void *pa, int prot) {
   PDE *updir = (PDE*)as->ptr;
-  printf("_map: va = %p, pa = %p, prot = %d\n", va, pa, prot);
-  printf("    updir = %p\n", updir);
   uint32_t pdir_idx = PDX(va);
   uint32_t ptab_idx = PTX(va);
 
@@ -95,7 +93,6 @@ int _map(_AddressSpace *as, void *va, void *pa, int prot) {
   if (updir[pdir_idx] & PTE_V)
     ptab = (PTE*)((updir[pdir_idx] >> 10) << PGSHFT);
   else {
-    printf("    allocate new page table for pdir_idx = %d\n", pdir_idx);
     ptab = (PTE*)(pgalloc_usr(1));
     for (int i = 0; i < NR_PTE; i ++)
       ptab[i] = 0;
@@ -107,8 +104,6 @@ int _map(_AddressSpace *as, void *va, void *pa, int prot) {
   if (prot & _PROT_WRITE) pte_flags |= PTE_W;
   if (prot & _PROT_EXEC)  pte_flags |= PTE_X;
 
-  printf("    ptab = %p, ptab_idx = %d\n", ptab, ptab_idx);
-  printf("    existing pte = %x, va_start = %p\n", ptab[ptab_idx], PGADDR(pdir_idx, ptab_idx, 0));
   assert(!(ptab[ptab_idx] & PTE_V));
 
   ptab[ptab_idx] = (((uintptr_t)pa) >> PGSHFT << 10) | pte_flags;

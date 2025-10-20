@@ -9,7 +9,7 @@ static _Context* do_event(_Event e, _Context* c) {
       return do_syscall(c);
     case _EVENT_IRQ_TIMER:
       // Log("Timer Interrupt Occurred!");
-      // _yield();
+      _yield();
       break;
     default: panic("Unhandled event ID = %d", e.event);
   }

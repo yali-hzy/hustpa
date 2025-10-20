@@ -161,9 +161,6 @@ Supporting OS subroutines required: <<sbrk>>.  */
 void *
 malloc (size_t nbytes)		/* get a block */
 {
-  char buf[100];
-  sprintf(buf, "malloc: nbytes = %d\n", nbytes);
-  _write_r (_REENT, 1, buf, strlen(buf));
   return _malloc_r (_REENT, nbytes);
 }
 
