@@ -1,6 +1,7 @@
 #include "common.h"
 #include <amdev.h>
 #include "fs.h"
+#include "proc.h"
 
 size_t serial_write(const void *buf, size_t offset, size_t len) {
   for (size_t i = 0; i < len; i ++) {
@@ -27,6 +28,8 @@ size_t events_read(void *buf, size_t offset, size_t len) {
   } else {
     if (key & KEYDOWN_MASK) {
       key &= ~KEYDOWN_MASK;
+      if (key >= _KEY_F1 && key <= _KEY_F3)
+        switch_fg_pcb(key - _KEY_F1 + 1);
       return snprintf(buf, len, "kd %s %d\n", keyname[key], key);
     } else {
       return snprintf(buf, len, "ku %s %d\n", keyname[key], key);

@@ -5,9 +5,15 @@
 static PCB pcb[MAX_NR_PROC] __attribute__((used)) = {};
 static PCB pcb_boot = {};
 PCB *current = NULL;
+PCB *fg_pcb = NULL;
 
 void switch_boot_pcb() {
   current = &pcb_boot;
+}
+
+void switch_fg_pcb(int idx) {
+  assert(idx >= 1 && idx < MAX_NR_PROC);
+  fg_pcb = &pcb[idx];
 }
 
 void hello_fun(void *arg) {
@@ -20,10 +26,13 @@ void hello_fun(void *arg) {
 }
 
 void init_proc() {
-  context_kload(&pcb[0], (void *)hello_fun);
-  // context_uload(&pcb[0], "/bin/hello");
+  // context_kload(&pcb[0], (void *)hello_fun);
+  context_uload(&pcb[0], "/bin/hello");
   switch_boot_pcb();
-  context_uload(&pcb[1], "/bin/pal");
+  context_uload(&pcb[1], "/bin/init");
+  context_uload(&pcb[2], "/bin/init");
+  context_uload(&pcb[3], "/bin/init");
+  fg_pcb = &pcb[1];
 }
 
 _Context* schedule(_Context *prev) {
@@ -32,7 +41,7 @@ _Context* schedule(_Context *prev) {
   if (times % 100 == 0)
     current = &pcb[0];
   else
-    current = &pcb[1];
+    current = fg_pcb;
   times ++;
   return current->cp;
 }
