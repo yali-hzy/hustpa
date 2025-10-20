@@ -27,8 +27,6 @@ int mm_brk(uintptr_t brk, intptr_t increment) {
     }
   }
   current->max_brk = addr;
-  // if (addr % PGSIZE == 0)
-  //   _halt(0);
   return 0;
 }
 
