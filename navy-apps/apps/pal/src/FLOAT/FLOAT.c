@@ -3,13 +3,12 @@
 #include <assert.h>
 
 FLOAT F_mul_F(FLOAT a, FLOAT b) {
-  assert(0);
-  return 0;
+  return ((int64_t)a * b) >> 16;
 }
 
 FLOAT F_div_F(FLOAT a, FLOAT b) {
-  assert(0);
-  return 0;
+  assert(b != 0);
+  return ((int64_t)a << 16) / b;
 }
 
 FLOAT f2F(float a) {
@@ -23,13 +22,38 @@ FLOAT f2F(float a) {
    * performing arithmetic operations on it directly?
    */
 
-  assert(0);
-  return 0;
+  int64_t ia = *(int32_t *)&a;
+  uint8_t sign = (ia >> 31) & 0x1;
+  uint8_t E = (ia >> 23) & 0xff;
+  uint64_t frac = ia & 0x7fffff; 
+  if (E == 0 && frac == 0) return 0;
+  if (E == 0xff && frac == 0)
+    return sign ? INT32_MIN : INT32_MAX;
+  assert(E != 0xff); // NaN
+  int16_t exp = E - 127;
+  if (E == 0)
+    exp = -126;
+  else
+    frac |= 0x800000;
+  exp -= 23;
+  int64_t res = frac;
+  if (exp < 16) {
+    if (16 - exp >= 64) return 0;
+    res >>= (16 - exp);
+  } else {
+    if (exp - 16 >= 64) {
+      if (res != 0)
+        return sign ? INT32_MIN : INT32_MAX;
+    } else
+      res <<= (exp - 16);
+  }
+  if (sign)
+    res = -res;
+  return res;
 }
 
 FLOAT Fabs(FLOAT a) {
-  assert(0);
-  return 0;
+  return a < 0 ? -a : a;
 }
 
 /* Functions below are already implemented */
