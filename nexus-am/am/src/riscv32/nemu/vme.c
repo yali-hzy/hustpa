@@ -112,7 +112,7 @@ int _map(_AddressSpace *as, void *va, void *pa, int prot) {
 }
 
 _Context *_ucontext(_AddressSpace *as, _Area ustack, _Area kstack, void *entry, void *args) {
-  _Context *context = (_Context *)(PGROUNDDOWN((uintptr_t)(ustack.end) - sizeof(_Context)));
+  _Context *context = (_Context *)((uintptr_t)(ustack.end) - sizeof(_Context));
   context->epc = (uintptr_t)entry;
   context->gpr[10] = 0; // a0
   context->gpr[11] = (uintptr_t)args; // a1

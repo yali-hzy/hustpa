@@ -47,7 +47,7 @@ int _cte_init(_Context*(*handler)(_Event, _Context*)) {
 }
 
 _Context *_kcontext(_Area stack, void (*entry)(void *), void *arg) {
-  _Context *ctx = (_Context *)(PGROUNDDOWN((uintptr_t)(stack.end) - sizeof(_Context)));
+  _Context *ctx = (_Context *)((uintptr_t)(stack.end) - sizeof(_Context));
   ctx->epc = (uintptr_t)entry;
   ctx->gpr[10] = (uintptr_t)arg;
   ctx->status = 1 << 5; // SPIE
