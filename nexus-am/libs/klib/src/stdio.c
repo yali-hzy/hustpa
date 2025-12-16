@@ -16,21 +16,23 @@ void putc(char ch, char **out, int *cnt, size_t n, char need_count) {
     (*cnt)++;
 }
 
-void uint2str(unsigned int num, int base, char upper, char *buf, int *len) {
+int uint2str(unsigned int num, int base, char upper, char *buf) {
+  int len = 0;
   do {
     int digit = (num) % (base);
     if (digit < 10)
-      buf[(*len)++] = digit + '0';
+      buf[len++] = digit + '0';
     else
-      buf[(*len)++] = digit - 10 + (upper ? 'A' : 'a');
+      buf[len++] = digit - 10 + (upper ? 'A' : 'a');
     num /= (base);
   } while (num);
   // reverse the string
-  for (int i = 0; i < (*len) / 2; i++) {
+  for (int i = 0; i < len / 2; i++) {
     char tmp = buf[i];
-    buf[i] = buf[(*len) - 1 - i];
-    buf[(*len) - 1 - i] = tmp;
+    buf[i] = buf[len - 1 - i];
+    buf[len - 1 - i] = tmp;
   }
+  return len;
 }
 
 void handle_negative(unsigned int *num, unsigned int intmax, char plus_sign,
@@ -100,10 +102,7 @@ void int_out(unsigned int num, int base, char sign, char upper,
              int *count, char **out, size_t n, char need_count) {
   if (sign)
     handle_negative(&num, intmax, plus_sign, space_sign, buf, &len);
-  char *num_buf = buf + len;
-  int num_len = 0;
-  uint2str(num, base, upper, num_buf, &num_len);
-  len += num_len;
+  len += uint2str(num, base, upper, buf + len);
   handle_width(buf, len, width, zero_pad, left_align, count, out, n,
                need_count);
 }
