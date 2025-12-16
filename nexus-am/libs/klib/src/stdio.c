@@ -4,7 +4,7 @@
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
-void putc(char ch, char **out, int *cnt, size_t n, int need_count) {
+void putc(char ch, char **out, int *cnt, size_t n, char need_count) {
   if (need_count && cnt && (size_t)(*cnt) >= n)
     return;
   if (*out) {
@@ -48,7 +48,7 @@ void handle_negative(unsigned int *num, unsigned int intmax, char plus_sign,
 
 void handle_width(const char *buf, int len, int width, char zero_pad,
                   char left_align, int *count, char **out, size_t n,
-                  int need_count) {
+                  char need_count) {
   if (len < width) {
     if (left_align) {
       for (int i = 0; i < len; i++)
@@ -97,7 +97,7 @@ void handle_width(const char *buf, int len, int width, char zero_pad,
 void int_out(unsigned int num, int base, char sign, char upper,
              unsigned int intmax, char *buf, int len, char plus_sign,
              char space_sign, int width, char zero_pad, char left_align,
-             int *count, char **out, size_t n, int need_count) {
+             int *count, char **out, size_t n, char need_count) {
   if (sign)
     handle_negative(&num, intmax, plus_sign, space_sign, buf, &len);
   char *num_buf = buf + len;
