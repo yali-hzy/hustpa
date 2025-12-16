@@ -301,7 +301,7 @@ uint32_t eval(int p, int q, bool *success) {
       uint32_t reg_val = isa_reg_str2val(tokens[p].str + (strcmp(tokens[p].str, "$0") != 0), success);
       return reg_val;
     }
-    success = false;
+    *success = false;
     return 0;
   }
   if (check_parentheses(p, q) == true)
@@ -324,8 +324,6 @@ uint32_t eval(int p, int q, bool *success) {
         assert(0);
         break;
     }
-    success = false;
-    return 0;
   } else {
     bool val1_success = false, val2_success = false;
     uint32_t val1 = eval(p, op - 1, &val1_success);
@@ -388,6 +386,8 @@ uint32_t eval(int p, int q, bool *success) {
         break;
     }
   }
+  *success = false;
+  return 0;
 }
 
 uint32_t expr(char *e, bool *success) {
