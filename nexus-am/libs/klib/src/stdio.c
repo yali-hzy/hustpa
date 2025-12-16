@@ -61,11 +61,11 @@ void uint2str(unsigned int num, int base, char upper, char *buf, int *len) {
 //     } \
 //   }
 
-void handle_negative(unsigned int num, unsigned int intmax, char plus_sign,
+void handle_negative(unsigned int *num, unsigned int intmax, char plus_sign,
                      char space_sign, char *buf, int *len) {
-  if ((int)num < 0) {
+  if (*num > intmax) {
     buf[(*len)++] = '-';
-    num = -(int)num;
+    *num = -(int)(*num);
   } else {
     if (plus_sign)
       buf[(*len)++] = '+';
