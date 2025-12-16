@@ -94,7 +94,7 @@ void handle_negative(unsigned int *num, unsigned int intmax, char plus_sign,
 //     } \
 //   }
 
-void handle_width(char *buf, int len, int width, char zero_pad, char left_align,
+void handle_width(const char *buf, int len, int width, char zero_pad, char left_align,
                   int *count, char **out, size_t n, int need_count) {
   if (len < width) {
     if (left_align) {
@@ -157,10 +157,10 @@ void int_out(unsigned int num, int base, char sign, char upper,
              char space_sign, int width, char zero_pad, char left_align,
              int *count, char **out, size_t n, int need_count) {
   if (sign)
-    handle_negative(num, intmax, plus_sign, space_sign, buf, len);
+    handle_negative(&num, intmax, plus_sign, space_sign, buf, &len);
   char *num_buf = buf + len;
   int num_len = 0;
-  uint2str(num, base, upper, num_buf, num_len);
+  uint2str(num, base, upper, num_buf, &num_len);
   len += num_len;
   handle_width(buf, len, width, zero_pad, left_align, count, out, n,
                need_count);
@@ -332,7 +332,7 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap,
       unsigned char ch = (unsigned char)va_arg(ap, int);
       unsigned char *ch_buf = &ch;
       len = 1;
-      handle_width(ch_buf, len, width, 0, left_align, &count, &out, n,
+      handle_width((const char *)ch_buf, len, width, 0, left_align, &count, &out, n,
                    need_count);
       break;
     }
