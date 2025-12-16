@@ -16,22 +16,6 @@ void putc(char ch, char **out, int *cnt, size_t n, int need_count) {
     (*cnt)++;
 }
 
-// #define uint2str(num, base, upper, buf, len) { \
-//     do { \
-//       int digit = (num) % (base); \
-//       if (digit < 10) \
-//         buf[len++] = digit + '0'; \
-//       else \
-//         buf[len++] = digit - 10 + (upper ? 'A' : 'a'); \
-//       num /= (base); \
-//     } while (num); \
-//     for (int i = 0; i < len / 2; i++) { \
-//       char tmp = buf[i]; \
-//       buf[i] = buf[len - 1 - i]; \
-//       buf[len - 1 - i] = tmp; \
-//     } \
-//   }
-
 void uint2str(unsigned int num, int base, char upper, char *buf, int *len) {
   do {
     int digit = (num) % (base);
@@ -49,18 +33,6 @@ void uint2str(unsigned int num, int base, char upper, char *buf, int *len) {
   }
 }
 
-// #define handle_negative(num, intmax, plus_sign, space_sign, buf, len) { \
-//     if ((num) > (intmax)) { \
-//       buf[len++] = '-'; \
-//       (num) = -(num); \
-//     } else { \
-//       if (plus_sign) \
-//         buf[len++] = '+'; \
-//       if (space_sign) \
-//         buf[len++] = ' '; \
-//     } \
-//   }
-
 void handle_negative(unsigned int *num, unsigned int intmax, char plus_sign,
                      char space_sign, char *buf, int *len) {
   if (*num > intmax) {
@@ -74,28 +46,9 @@ void handle_negative(unsigned int *num, unsigned int intmax, char plus_sign,
   }
 }
 
-// #define handle_width(buf, len, width, zero_pad, left_align, count, out) { \
-//     if (len < width) { \
-//       if (left_align) { \
-//         for (int i = 0; i < len; i++) \
-//           putc(buf[i], &out, &count); \
-//         for (int i = len; i < width; i++) \
-//           putc(' ', &out, &count); \
-//       } else { \
-//         char pad_char = zero_pad ? '0' : ' '; \
-//         for (int i = len; i < width; i++) \
-//           putc(pad_char, &out, &count); \
-//         for (int i = 0; i < len; i++) \
-//           putc(buf[i], &out, &count); \
-//       } \
-//     } else { \
-//       for (int i = 0; i < len; i++) \
-//         putc(buf[i], &out, &count); \
-//     } \
-//   }
-
-void handle_width(const char *buf, int len, int width, char zero_pad, char left_align,
-                  int *count, char **out, size_t n, int need_count) {
+void handle_width(const char *buf, int len, int width, char zero_pad,
+                  char left_align, int *count, char **out, size_t n,
+                  int need_count) {
   if (len < width) {
     if (left_align) {
       for (int i = 0; i < len; i++)
@@ -140,17 +93,6 @@ void handle_width(const char *buf, int len, int width, char zero_pad, char left_
       break;                                                                   \
     }                                                                          \
   }
-
-// #define int_out(num, base, sign, upper, intmax, buf, len, plus_sign,
-// space_sign, width, zero_pad, left_align, count, out) { \
-//     if (sign) \
-//       handle_negative(num, intmax, plus_sign, space_sign, buf, len); \
-//     char *num_buf = buf + len; \
-//     int num_len = 0; \
-//     uint2str(num, base, upper, num_buf, num_len); \
-//     len += num_len; \
-//     handle_width(buf, len, width, zero_pad, left_align, count, out); \
-//   }
 
 void int_out(unsigned int num, int base, char sign, char upper,
              unsigned int intmax, char *buf, int len, char plus_sign,
@@ -332,8 +274,8 @@ int printf_core(char *out, size_t n, const char *fmt, va_list ap,
       unsigned char ch = (unsigned char)va_arg(ap, int);
       unsigned char *ch_buf = &ch;
       len = 1;
-      handle_width((const char *)ch_buf, len, width, 0, left_align, &count, &out, n,
-                   need_count);
+      handle_width((const char *)ch_buf, len, width, 0, left_align, &count,
+                   &out, n, need_count);
       break;
     }
     case '%': {
