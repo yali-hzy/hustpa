@@ -7,9 +7,7 @@ static PCB pcb_boot = {};
 PCB *current = NULL;
 static PCB *fg_pcb = NULL;
 
-void switch_boot_pcb() {
-  current = &pcb_boot;
-}
+void switch_boot_pcb() { current = &pcb_boot; }
 
 void switch_fg_pcb(int idx) {
   assert(idx >= 1 && idx < MAX_NR_PROC);
@@ -20,7 +18,7 @@ void hello_fun(void *arg) {
   int j = 1;
   while (1) {
     Log("Hello World from Nanos-lite for the %dth time!", j);
-    j ++;
+    j++;
     _yield();
   }
 }
@@ -35,13 +33,13 @@ void init_proc() {
   fg_pcb = &pcb[1];
 }
 
-_Context* schedule(_Context *prev) {
-  static int times = 0;
+_Context *schedule(_Context *prev) {
+  static unsigned int times = 0;
   current->cp = prev;
   if (times % 100 == 0)
     current = &pcb[0];
   else
     current = fg_pcb;
-  times ++;
+  times++;
   return current->cp;
 }

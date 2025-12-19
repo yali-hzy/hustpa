@@ -1,13 +1,13 @@
+#include "fs.h"
 #include "proc.h"
 #include <elf.h>
-#include "fs.h"
 
 #ifdef __ISA_AM_NATIVE__
-# define Elf_Ehdr Elf64_Ehdr
-# define Elf_Phdr Elf64_Phdr
+#define Elf_Ehdr Elf64_Ehdr
+#define Elf_Phdr Elf64_Phdr
 #else
-# define Elf_Ehdr Elf32_Ehdr
-# define Elf_Phdr Elf32_Phdr
+#define Elf_Ehdr Elf32_Ehdr
+#define Elf_Phdr Elf32_Phdr
 #endif
 
 static uintptr_t loader(PCB *pcb, const char *filename) {
@@ -18,6 +18,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
   uint64_t phoff = ehdr.e_phoff;
   uint16_t phnum = ehdr.e_phnum;
   uint16_t phentsize = ehdr.e_phentsize;
+  pcb->max_brk = 0;
   for (int i = 0; i < phnum; i++) {
     Elf_Phdr phdr;
     fs_lseek(fd, phoff + i * phentsize, SEEK_SET);
@@ -28,7 +29,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
       long file_end = phdr.p_vaddr + phdr.p_filesz;
       for (long va = PGROUNDDOWN(phdr.p_vaddr); va < phend; va += PGSIZE) {
         void *page = new_page(1);
-        _map(&pcb->as, (void *)va, (void *)page, 
+        _map(&pcb->as, (void *)va, (void *)page,
              _PROT_READ | _PROT_WRITE | _PROT_EXEC);
         void *pa = page;
         int start = va < phdr.p_vaddr ? phdr.p_vaddr - va : 0;
@@ -56,7 +57,7 @@ static uintptr_t loader(PCB *pcb, const char *filename) {
 void naive_uload(PCB *pcb, const char *filename) {
   uintptr_t entry = loader(pcb, filename);
   Log("Jump to entry = %x", entry);
-  ((void(*)())entry) ();
+  ((void (*)())entry)();
 }
 
 void context_kload(PCB *pcb, void *entry) {
