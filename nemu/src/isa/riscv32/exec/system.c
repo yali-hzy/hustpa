@@ -28,14 +28,15 @@ make_EHelper(csrrw) {
 
 make_EHelper(csrrs) {
   rtl_mv(&s0, csr_rtl(decinfo.isa.instr.csr));
-  rtl_li(csr_rtl(decinfo.isa.instr.csr), s0 | id_src->val);
+  rtl_or(csr_rtl(decinfo.isa.instr.csr), &s0, &id_src->val);
   rtl_sr(id_dest->reg, &s0, 4);
   print_csrop(csrrs);
 }
 
 make_EHelper(csrrc) {
   rtl_mv(&s0, csr_rtl(decinfo.isa.instr.csr));
-  rtl_li(csr_rtl(decinfo.isa.instr.csr), s0 & ~id_src->val);
+  rtl_not(&s1, &id_src->val);
+  rtl_and(csr_rtl(decinfo.isa.instr.csr), &s0, &s1);
   rtl_sr(id_dest->reg, &s0, 4);
   print_csrop(csrrc);
 }

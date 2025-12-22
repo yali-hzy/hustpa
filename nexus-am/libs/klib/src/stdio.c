@@ -71,7 +71,7 @@ void handle_width(const char *buf, int len, int width, char zero_pad,
 }
 
 #define get_int(num, intmax, length_modifier, sign)                            \
-  {                                                                            \
+  do {                                                                         \
     switch (length_modifier) {                                                 \
     case 1:                                                                    \
       num = (sign char)va_arg(ap, sign int);                                   \
@@ -94,7 +94,7 @@ void handle_width(const char *buf, int len, int width, char zero_pad,
       intmax = ((unsigned int)-1) >> 1;                                        \
       break;                                                                   \
     }                                                                          \
-  }
+  } while (0)
 
 void int_out(unsigned int num, int base, char sign, char upper,
              unsigned int intmax, char *buf, int len, char plus_sign,

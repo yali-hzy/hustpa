@@ -17,7 +17,7 @@ make_EHelper(mulhu) {
 }
 
 make_EHelper(div) {
-    compute_template3(div, idiv_q);
+  compute_template3(div, idiv_q);
 }
 
 make_EHelper(divu) {
@@ -25,7 +25,7 @@ make_EHelper(divu) {
 }
 
 make_EHelper(rem) {
-    compute_template3(rem, idiv_r);
+  compute_template3(rem, idiv_r);
 }
 
 make_EHelper(remu) {

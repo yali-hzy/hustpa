@@ -24,12 +24,14 @@ typedef struct {
 
 // concat(rtl_, rtlname) will fail, i don't know why, use rtl_ ## rtlname instead
 #define compute_template3(opname, rtlname) \
+do { \
   rtl_ ## rtlname(&s0, &id_src->val, &id_src2->val); \
   rtl_sr(id_dest->reg, &s0, 4); \
   if (id_src2->type == OP_TYPE_IMM) \
     print_asm_template3(concat(opname, i)); \
   else \
-    print_asm_template3(opname);
+    print_asm_template3(opname); \
+} while (0)
 
 static inline uint32_t instr_fetch(vaddr_t *pc, int len) {
   uint32_t instr = vaddr_read(*pc, len);

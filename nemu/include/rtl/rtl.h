@@ -133,12 +133,14 @@ void interpret_rtl_exit(int state, vaddr_t halt_pc, uint32_t halt_ret);
 
 static inline void rtl_not(rtlreg_t *dest, const rtlreg_t* src1) {
   // dest <- ~src1
-  TODO();
+  rtl_xori(dest, src1, -1);
 }
 
 static inline void rtl_sext(rtlreg_t* dest, const rtlreg_t* src1, int width) {
   // dest <- signext(src1[(width * 8 - 1) .. 0])
-  *dest = (int32_t)(*src1 << ((4 - width) << 3)) >> ((4 - width) << 3);
+  rtl_li(&ir, (4 - width) * 8);
+  rtl_shl(&t0, src1, &ir);
+  rtl_sar(dest, &t0, &ir);
 }
 
 static inline void rtl_setrelopi(uint32_t relop, rtlreg_t *dest,

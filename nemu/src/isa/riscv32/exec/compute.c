@@ -14,19 +14,20 @@ make_EHelper(auipc) {
 }
 
 #define relop_template3(opname, relop) \
+do { \
   rtl_setrelop(relop, &s0, &id_src->val, &id_src2->val); \
   rtl_sr(id_dest->reg, &s0, 4); \
   if (id_src2->type == OP_TYPE_IMM) \
     print_asm_template3(concat(opname, i)); \
   else \
-    print_asm_template3(opname);
+    print_asm_template3(opname); \
+} while (0)
 
 make_EHelper(add) {
   if (id_src2->type == OP_TYPE_REG && decinfo.isa.instr.funct7 == 0x20) {
     rtl_sub(&s0, &id_src->val, &id_src2->val);
     print_asm_template3(sub);
-  }
-  else {
+  } else {
     rtl_add(&s0, &id_src->val, &id_src2->val);
     if (id_src2->type == OP_TYPE_IMM)
       print_asm_template3(addi);
@@ -53,12 +54,10 @@ make_EHelper(xor) {
 }
 
 make_EHelper(sr) {
-  if (decinfo.isa.instr.funct7 == 0) { // keep the {} format due to macro expansion
+  if (decinfo.isa.instr.funct7 == 0)
     compute_template3(srl, shr);
-  }
-  else if (decinfo.isa.instr.funct7 == 0x20) {
+  else if (decinfo.isa.instr.funct7 == 0x20)
     compute_template3(sra, sar);
-  }
   else
     assert(0);
 }
