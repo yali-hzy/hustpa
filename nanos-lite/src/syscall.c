@@ -47,7 +47,7 @@ _Context* do_syscall(_Context *c) {
       c->GPRx = 0;
       break;
     case SYS_exit:
-      _halt(a[1]);
+      // _halt(a[1]);
       sys_execve("/bin/init", NULL, NULL);
       break;
     case SYS_open:
