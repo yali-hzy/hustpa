@@ -49,6 +49,7 @@ _Context* do_syscall(_Context *c) {
     case SYS_exit:
       // _halt(a[1]);
       sys_execve("/bin/init", NULL, NULL);
+      c = current->cp;
       break;
     case SYS_open:
       c->GPRx = sys_open((const char *)a[1], a[2], a[3]);
